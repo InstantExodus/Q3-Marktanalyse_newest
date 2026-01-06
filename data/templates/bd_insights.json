@@ -1,0 +1,146 @@
+{
+  "_SCHEMA_INSTRUCTIONS_": "Template für den Reiter 'Business Development'. Enthält Chatbot (Semantische Analyse), Zuschlag (Faktisch; Basis: 'Zuschlagskriterium_Preis_Anteil_PERCENT') und Benchmarks (Vergleichslogiken).",
+  "YTD": {
+    "view": "YTD",
+    "executiveSummaryPoints": [
+      { "title": "Fokus-Thema: Chatbot", "icon": "chat", "description": "..." },
+      { "title": "Wettbewerbsintensität", "icon": "trending-down", "description": "..." },
+      { "title": "Professionalisierung (Primär-KI)", "icon": "robot", "description": "..." },
+      { "title": "Wertschöpfung (Rahmenverträge)", "icon": "file", "description": "..." },
+      { "title": "Branchenfokus", "icon": "building", "description": "..." }
+    ],
+    "cards": [
+      {
+        "id": "bd_chatbot",
+        "title": "Fokus-Thema: Chatbot",
+        "subtitle": "Gesamtanteil",
+        "value": 0.0, "_comment_value": "Anteil Chatbot-Projekte an allen Vergaben (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "calculationNote": "Semantische Analyse der 'Kombinierte_Spalte'. Suche nach Chatbot-Kontext (Dialogsysteme, Assistenten), nicht nur Keywords.",
+        "detailData": {
+           "header": { "detail": "[N_Chatbot]/[Total] in [Zeitraum]" },
+           "bars": [
+             { 
+               "label": "[Region]", 
+               "value_pct": 0.0, "_comment": "Anteil der Region an allen Chatbot-Projekten (Summe aller Bars = 100%)", 
+               "delta_pp": 0.0, 
+               "detail_current": "[N_Chatbot_Region]/[N_Chatbot_Total]", 
+               "detail_ref": "..." 
+             }
+           ],
+           "hidden_zero_regions_label": "[Liste der Regionen mit 0 Treffern]"
+        }
+      },
+      {
+        "id": "bd_award",
+        "title": "Zuschlagskriterien – Preisanteil",
+        "subtitle": "Median in [Zeitraum]",
+        "value": 0.50, "_comment_value": "Median Preisgewichtung Gesamt (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "detailData": {
+           "method": "Berechnet auf Basis der Spalte 'Zuschlagskriterium_Preis_Anteil_PERCENT' (gibt Preisanteil an). Median für Gesamt, UVgO und VgV.",
+           "dumbbell": [
+             { 
+               "label": "Gesamt", 
+               "value_ref": 0.0, 
+               "value_current": 0.0, 
+               "n_ref": 0, 
+               "n_current": 0
+             },
+             { 
+               "label": "UVgO", 
+               "value_ref": 0.0, 
+               "value_current": 0.0
+             },
+             { 
+               "label": "VgV", 
+               "value_ref": 0.0, 
+               "value_current": 0.0
+             }
+           ]
+        }
+      },
+      {
+        "id": "bd_branch_bench",
+        "title": "Branchen – Top Entwicklungen (vs. Gesamt)",
+        "subtitle": "[Zeitraum]",
+        "value": "",
+        "delta": 0,
+        "valueType": "string",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "detailData": {
+          "method": "Vergleich: (Δ Leistung in Branche) vs. (Δ Leistung im Gesamtmarkt).",
+          "items": [
+             {
+               "title": "[Branche] – [Leistung]",
+               "delta_vs_benchmark_pp": 0.0, "_comment": "WICHTIG: focus_delta_pp - benchmark_delta_pp",
+               "focus_delta_pp": 0.0, "_comment": "Veränderung der Leistung in dieser Branche (pp * 100)",
+               "benchmark_delta_pp": 0.0, "_comment": "Veränderung der Leistung im Gesamtmarkt (pp * 100)",
+               "confidence": "hoch"
+             }
+          ],
+          "interpretation": ["[Text]"]
+        }
+      },
+      {
+        "id": "bd_primary_bench",
+        "title": "Primär-KI – Leistungsprofil (vs. Gesamt)",
+        "subtitle": "[Zeitraum]",
+        "value": "",
+        "delta": 0,
+        "valueType": "string",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "detailData": {
+           "method": "Vergleich: (Δ Leistung in Primär-KI-Projekten) vs. (Δ Leistung im Gesamtmarkt).",
+           "items": [
+             {
+               "title": "Primär – [Leistung]",
+               "delta_vs_benchmark_pp": 0.0,
+               "focus_delta_pp": 0.0,
+               "benchmark_delta_pp": 0.0,
+               "confidence": "mittel"
+             }
+           ],
+           "interpretation": ["[Text]"]
+        }
+      },
+      {
+        "id": "bd_rv_bench",
+        "title": "Rahmenverträge – Leistungsprofil (vs. Nicht-RV)",
+        "subtitle": "[Zeitraum]",
+        "value": "",
+        "delta": 0,
+        "valueType": "string",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "detailData": {
+           "method": "Vergleich: (Δ Leistung in RV) vs. (Δ Leistung in Nicht-RV).",
+           "items": [
+             {
+               "title": "Rahmenverträge – [Leistung]",
+               "delta_vs_benchmark_pp": 0.0,
+               "focus_delta_pp": 0.0, "_comment": "Veränderung innerhalb von Rahmenverträgen",
+               "benchmark_delta_pp": 0.0, "_comment": "Veränderung innerhalb von Nicht-Rahmenverträgen",
+               "confidence": "hoch"
+             }
+           ],
+           "interpretation": ["[Text]"]
+        }
+      }
+    ]
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "_comment": "Gleiche Struktur wie YTD.",
+    "executiveSummaryPoints": [],
+    "cards": []
+  }
+}

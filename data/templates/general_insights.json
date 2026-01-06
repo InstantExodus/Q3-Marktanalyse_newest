@@ -1,0 +1,301 @@
+
+{
+  "_GPT_SYSTEM_INSTRUCTIONS_": "Du bist ein Senior Market Analyst. Fülle dieses JSON basierend auf dem PowerBI-Export. Halte dich STRIKT an die _calculation_logic_ und _source_column_ Anweisungen. Dein Output ist NUR das valide JSON.",
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "Q1-Q3 2025",
+    "previousPeriodLabel": "Q1-Q3 2024",
+    "executiveSummaryPoints": [
+      {
+        "title": "Marktaktivität",
+        "icon": "graph",
+        "description": "Im [Zeitraum] wurden **[N]** Vergaben veröffentlicht ([Vorjahr]: **[N_old]**; **[+X%]**)."
+      },
+      {
+        "title": "KI-Fokus",
+        "icon": "robot",
+        "description": "Der Anteil an Primär-KI-Projekten (Spalte: KI_Primärprojekt) liegt bei **[X]%** (Δ **[+/- Y pp]**)."
+      },
+      {
+        "title": "Strategische Beschaffung",
+        "icon": "file",
+        "description": "Rahmenverträge (Spalte: Rahmenvertrag) machen **[X]%** aus (Δ **[+/- Y pp]**). Ø Lose pro RV: **[L]**."
+      },
+      {
+        "title": "Auftraggeber-Struktur",
+        "icon": "building",
+        "description": "Top-Auftraggeber ist **[Name]** mit **[N]** Ausschreibungen. Die Top-10 bündeln **[X]%** des Volumens."
+      },
+      {
+        "title": "Regionale Verteilung",
+        "icon": "map",
+        "description": "Top-Region (Spalte: Endkunden-Region) ist **[Name]** ([X]%, Δ [Y pp])."
+      },
+      {
+        "title": "Top-Branchen",
+        "icon": "building",
+        "description": "**[Branche 1]** (Spalte: Branche_Auftraggeber_KAT) führt mit ([X]%), [Trend]."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "gen_activity",
+        "title": "Ausschreibungsaktivität",
+        "value": 0,
+        "delta": 0.0,
+        "valueType": "count",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "QuartalJahr",
+        "_calculation_logic": "Count Rows pro Periode.",
+        "interpretation": [
+          "**[Zunahme/Abnahme]** der Ausschreibungsanzahl ([N_neu] vs. [N_alt]; **[X%]**).",
+          "Dies deutet auf [Marktdynamik-Interpretation] hin."
+        ],
+        "calculationNote": "Anzahl der identifizierten Vergaben pro Zeitraum.",
+        "detailData": [
+          { "window": "[Label Vorjahr]", "count_tenders": 0 },
+          { "window": "[Label Aktuell]", "count_tenders": 0 }
+        ]
+      },
+      {
+        "id": "gen_project_scope",
+        "title": "Projekt-Dimensionen",
+        "subtitle": "Volumen & Laufzeit",
+        "value": 0,
+        "delta": 0.0,
+        "valueType": "currency",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "Vol. €; Beginn; Ende",
+        "_calculation_logic": "Median(Vol. €) wo > 0. Quote = Count(Vol>0)/Total. Duration = Median(Ende - Beginn) in Monaten.",
+        "interpretation": [
+          "Median-Volumen: **[X] €** (Ref.: [Y] €; **[+/- Z%]**).",
+          "Volumenangabe vorhanden in **[Quote]%** der Fälle. Ø Laufzeit: **[M] Monate**."
+        ],
+        "detailData": {
+           "type": "project_dimensions",
+           "dimensions": {
+             "volume": { 
+               "current": 0, 
+               "ref": 0, 
+               "quote_current": 0.0, 
+               "quote_ref": 0.0 
+             },
+             "duration": { "current": 0.0, "ref": 0.0, "unit": "Monate" }
+           }
+        }
+      },
+      {
+        "id": "gen_award_criteria",
+        "title": "Zuschlagskriterien",
+        "subtitle": "Gewichtung Preis vs. Qualität",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Zuschlagskriterium_Preis_Anteil_PERCENT",
+        "_calculation_logic": "Median der Spalte. Qualität = 100 - Preis. Ignoriere leere Felder.",
+        "interpretation": [
+          "Der Preis fließt im Median mit **[X]%** in die Bewertung ein (Qualität: **[Y]%**).",
+          "[Vergleich zum Vorjahr/Vorquartal interpretieren]."
+        ],
+        "detailData": {
+          "dumbbell": [
+            { "label": "Preis-Gewichtung", "value_ref": 0.0, "value_current": 0.0 },
+            { "label": "Qualitäts-Gewichtung", "value_ref": 0.0, "value_current": 0.0 }
+          ]
+        }
+      },
+      {
+        "id": "gen_ai_primary",
+        "title": "Primär-KI-Anteil",
+        "subtitle": "Anteil in [Zeitraum]",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "KI_Primärprojekt (Binär 0/1)",
+        "_calculation_logic": "Sum(KI_Primärprojekt) / Count(*).",
+        "interpretation": [
+          "**[X]%** der Ausschreibungen haben KI als Hauptgegenstand (Primär-KI).",
+          "Im Vergleich zeigt sich ein Trend zu [Trendbeschreibung]."
+        ],
+        "detailData": {
+          "barData": [
+            { "name": "[Label Vorjahr]", "value": 0.0, "n": 0 },
+            { "name": "[Label Aktuell]", "value": 0.0, "n": 0 }
+          ]
+        }
+      },
+      {
+        "id": "gen_framework",
+        "title": "Rahmenverträge",
+        "subtitle": "Anteil & Lose",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Rahmenvertrag (Binär); Lose (Integer)",
+        "_calculation_logic": "Share = Sum(Rahmenvertrag)/Count(*). AvgLose = Average(Lose) WHERE Rahmenvertrag=1.",
+        "interpretation": [
+          "Rahmenverträge machen **[X]%** aller Vergaben aus (Δ **[+/- Y pp]**).",
+          "Im Schnitt werden diese in **[L] Lose** unterteilt (Vorjahr: [L_old]), was auf [Bündelung/Kleinteiligkeit] hindeutet."
+        ],
+        "calculationNote": "Anteil Rahmenverträge an Gesamtmenge. Ø Lose nur bezogen auf Rahmenverträge.",
+        "detailData": {
+          "barData": [
+             { "name": "[Label Vorjahr]", "value": 0.0, "n": 0 },
+             { "name": "[Label Aktuell]", "value": 0.0, "n": 0 }
+          ]
+        }
+      },
+      {
+        "id": "gen_top_clients",
+        "title": "Top Auftraggeber",
+        "subtitle": "Top: [Name] ([N] Ausschreibungen)",
+        "value": 0,
+        "delta": 0.0,
+        "valueType": "count",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "Auftraggeber",
+        "_calculation_logic": "Group by Auftraggeber, Count desc. Top 5.",
+        "interpretation": [
+          "**[Auftraggeber 1]** ist der aktivste Nachfrager mit **[N]** Ausschreibungen.",
+          "Es folgen **[Auftraggeber 2]** und **[Auftraggeber 3]**."
+        ],
+        "detailData": {
+          "header": { "detail": "Top 5 nach Anzahl in [Zeitraum]" },
+          "bars": [
+            {
+              "label": "[Auftraggeber Name]",
+              "value_pct": 0.0, "_comment": "Share of Total Tenders (0-100)",
+              "delta_pp": 0.0,
+              "detail_current": "[N] Ausschreibungen",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_region",
+        "title": "Regionen (Alle)",
+        "subtitle": "Top: [Name], [X]%",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Endkunden-Region",
+        "detailData": {
+          "header": { "detail": "[N]/[Total] in [Zeitraum]" },
+          "bars": [
+            {
+              "label": "[Region Name]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_branche",
+        "title": "Branchen (Top 10)",
+        "subtitle": "Top: [Name], [X]%",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "Branche_Auftraggeber_KAT",
+        "detailData": {
+          "header": { "detail": "[N]/[Total] in [Zeitraum]" },
+          "bars": [
+             {
+              "label": "[Branche Name]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_references",
+        "title": "Geforderte Referenzen",
+        "subtitle": "Häufigste Anforderung: [Typ]",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "Referenz_KAT",
+        "_calculation_logic": "Share of tenders demanding specific reference types.",
+        "interpretation": [
+          "In **[X]%** der Fälle werden **[Typ 1]** als Referenz gefordert.",
+          "Formell dominiert **[Formell Typ]** (Spalte: Referenz_Formell_KAT)."
+        ],
+        "detailData": {
+          "header": { "title": "Top Anforderung: [Typ]", "detail": "[N]/[Total]" },
+          "bars": [
+            {
+              "label": "[Referenz Typ]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_vergabeordnung",
+        "title": "Vergabeordnung",
+        "subtitle": "Top: [Name], [X]%",
+        "value": 0.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Vergabeordnung",
+        "detailData": [
+          {
+            "name": "Vergabeverordnung (VgV)",
+            "valueCurrent": 0.0,
+            "valuePrevious": 0.0,
+            "delta": 0.0,
+            "countCurrent": 0,
+            "nCurrent": 0,
+            "countPrevious": 0,
+            "nPrevious": 0
+          },
+          {
+            "name": "Unterschwellenvergabeordnung (UVgO)",
+            "valueCurrent": 0.0,
+            "valuePrevious": 0.0,
+            "delta": 0.0,
+            "countCurrent": 0,
+            "nCurrent": 0,
+            "countPrevious": 0,
+            "nPrevious": 0
+          }
+        ]
+      }
+    ],
+    "otherInsights": []
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "_comment": "Exakte Kopie der Struktur von YTD. Wende dieselbe Logik auf den Quartalsvergleich an.",
+    "executiveSummaryPoints": [],
+    "topInsights": [],
+    "otherInsights": []
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "*SCHEMA_INSTRUCTIONS*": "Template für den Reiter 'Implementierung'. Enthält Tech-Stack, Infrastruktur, Hidden Tech und Benchmark-Karten.",
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "[z.B. Q1-Q3 2025]",
+    "previousPeriodLabel": "[z.B. Q1-Q3 2024]",
+    "executiveSummaryPoints": [
+      {
+        "title": "Technischer Reifegrad",
+        "icon": "settings",
+        "description": "In [Zeitraum] enthalten **[N]** von **[Total]** Vergaben Tech-Nennungen (**[X]%**; Δ **[+/- Y pp]**)."
+      },
+      {
+        "title": "Stack-Strategie",
+        "icon": "code",
+        "description": "High-Code-Nennungen steigen auf **[X]%** (Top: **[Sprache]**; Δ **[+/- Y pp]**). Low-Code [Trend] (**[Z]%**)."
+      },
+      {
+        "title": "KI Technologie",
+        "icon": "robot",
+        "description": "AI-Tech-Penetration steigt auf **[X]%** (Δ **[+/- Y pp]**). Stärkstes Momentum bei **[Kategorie]** (Δ **[+/- Z pp]**)."
+      },
+      {
+        "title": "Infrastruktur",
+        "icon": "cloud",
+        "description": "Hosting/Cloud wird in **[X]%** der Vergaben spezifiziert (Δ **[+/- Y pp]**). [Vergleich Hyperscaler vs. Private/Sovereign]."
+      },
+      {
+        "title": "Hidden Tech",
+        "icon": "search",
+        "description": "Sonstige Tools werden häufiger genannt (**[X]%**; Δ **[+/- Y pp]**). Top-Nennungen: **[Tool1]** und **[Tool2]**."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "impl_spec_rate",
+        "title": "Programmiersprachen Spezifikationsquote",
+        "subtitle": "Top: [Sprache] ([N] Nennungen)",
+        "value": 0.0, "_comment_value": "Anteil (0.0-1.0)",
+        "delta": 0.0,
+        "prefix": "Angabequote Konkrete Programmiersprachen",
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Konkrete **Programmiersprachen** werden in **[X]%** der Vergaben explizit genannt.",
+          "Dies deutet auf eine [zunehmende/abnehmende] Präzisierung der technischen Anforderungen hin."
+        ],
+        "calculationNote": "Quote der Vergaben mit mindestens einer Nennung in Tools_Programmiersprachen_KAT_*.",
+        "detailData": {
+          "header": { "detail": "[N]/[Total] in [Zeitraum]" },
+          "dumbbell": [
+            {
+              "label": "Programmiersprachen",
+              "value_ref": 0.0, "_comment": "0.0-1.0",
+              "value_current": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_stack_strategy",
+        "title": "High-Code vs. Low-Code",
+        "subtitle": "Anteil je Strategie in [Zeitraum]",
+        "value": 0.0, "_comment_value": "Anteil High-Code (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**High-Code** dominiert: Programmiersprachen werden in **[X]%** der Vergaben explizit genannt.",
+          "**Low-Code** ist selten (**[Y]%**) und tritt in den Daten überwiegend **[zusätzlich/statt]** High-Code auf."
+        ],
+        "calculationNote": "High-Code = mind. 1 Nennung in Tools_Programmiersprachen; Low-Code = mind. 1 Nennung in Low_Code_Tools.",
+        "detailData": {
+          "bars": [
+            {
+              "label": "High-Code",
+              "value_pct": 0.0, "_comment": "0-100",
+              "delta_pp": 0.0,
+              "detail_current": "Top: [Sprache] ([N]/[Total])",
+              "detail_ref": "Top: [Sprache] ([N]/[Total])"
+            },
+            {
+              "label": "Low-Code",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "Top: [Tool] ([N]/[Total])",
+              "detail_ref": "Top: [Tool] ([N]/[Total])"
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_ai_tech",
+        "title": "KI Technologie",
+        "subtitle": "Top: [Kategorie] ([X]% aller Vergaben)",
+        "value": 0.0, "_comment_value": "AI Tech Penetration Rate (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "KI-spezifische Tech-Nennungen sind in **[X]%** der Vergaben vorhanden.",
+          "Der KI-Stack wird am häufigsten über **[Kat1]**, **[Kat2]** und **[Kat3]** beschrieben. (Prozentwerte beziehen sich auf alle Vergaben)."
+        ],
+        "calculationNote": "Penetration = mind. 1 Wert in Tools_KI_KAT_1..4 (ohne generische Begriffe). Top-Begriffe nach Häufigkeit.",
+        "detailData": {
+          "header": { "detail": "[N]/[Total] in [Zeitraum]" },
+          "bars": [
+            {
+              "label": "[Kategorie 1]",
+              "value_pct": 0.0, "_comment": "0-100",
+              "delta_pp": 0.0,
+              "detail_current": "[N]/[Total] in [Zeitraum]",
+              "detail_ref": "[N]/[Total] in [Vorjahr]"
+            },
+            {
+              "label": "[Kategorie 2]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            },
+            {
+              "label": "[Kategorie 3]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_hosting",
+        "title": "Infrastruktur & Cloud",
+        "subtitle": "Cluster-Anteile in [Zeitraum]",
+        "value": 0.0, "_comment_value": "Gesamtquote Infra-Nennung (0.0-1.0)",
+        "prefix": "Angabequote",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Explizite Hosting/Infra-Vorgaben: **[X]%** der Vergaben.",
+          "Hyperscaler ([Y]%) und Sovereign/Private ([Z]%) liegen [Verhältnis beschreiben]."
+        ],
+        "calculationNote": "Tools_Hosting_KAT_1..4; Cluster-Matching via Schlüsselwörter (Hyperscaler vs. Sovereign/Private). Mehrfachnennungen möglich.",
+        "detailData": {
+          "header": { "detail": "[N]/[Total] in [Zeitraum]" },
+          "bars": [
+            {
+              "label": "Hyperscaler",
+              "value_pct": 0.0, "_comment": "0-100",
+              "delta_pp": 0.0,
+              "detail_current": "Top: [Anbieter] ([N]/[Total])",
+              "detail_ref": "Top: [Anbieter] ([N]/[Total])"
+            },
+            {
+              "label": "Sovereign/Private",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "Top: [Anbieter] ([N]/[Total])",
+              "detail_ref": "..."
+            },
+            {
+              "label": "Sonstige Infrastruktur",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "Top: [Anbieter] ([N]/[Total])",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_other_tools",
+        "title": "Hidden Tech / Sonstige Tools",
+        "subtitle": "Top-Tool in [Zeitraum]",
+        "value": "[Tool Name]",
+        "delta": 0.0,
+        "valueType": "string",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Anteil Vergaben mit 'Hidden Tech': **[X]%**.",
+          "Häufigste Begleit-Stacks sind **[Tool1], [Tool2], [Tool3]** (Mehrfachnennung möglich; value_pct auf Basis von Nennungen pro Vergabe)."
+        ],
+        "calculationNote": "Tools_Other_KAT_1..4; Frequency Count aller Nennungen. value_pct = Nennungen / Anzahl Vergaben * 100. Generische Begriffe werden ignoriert.",
+        "detailData": {
+          "header": {
+            "title": "Top-Tool: [Tool Name]",
+            "detail": "[N]/[Total] in [Zeitraum]"
+          },
+          "bars": [
+             {
+              "label": "[Tool 1]",
+              "value_pct": 0.0, "_comment": "Nennungen/Vergaben * 100 (0-100)",
+              "delta_pp": 0.0,
+              "detail_current": "[N] Nennungen / [Total] Vergaben",
+              "detail_ref": "[N] Nennungen / [Total] Vergaben"
+            },
+            {
+              "label": "[Tool 2]",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "detail_current": "...",
+              "detail_ref": "..."
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_ops",
+        "title": "Betrieb & Wartung – Top-Entwicklungen",
+        "subtitle": "Gesamtanteil an allen Vergaben",
+        "value": 0.0, "_comment_value": "Gesamtanteil der Kategorie in der aktuellen Periode (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "detailData": {
+          "method": "Vergleich der Veränderung (pp) in einem Segment mit der durchschnittlichen Veränderung über alle Segmente derselben Dimension (Branche oder Region) in der jeweiligen Periode.",
+          "items": [
+            {
+              "title": "[Dimension] – [Segment Name]",
+              "delta_vs_benchmark_pp": 0.0, "_comment": "WICHTIG: delta_segment - delta_benchmark (in pp * 100, z.B. 19.44)",
+              "focus_delta_pp": 0.0, "_comment": "Tatsächliche Veränderung im Segment (in pp * 100)",
+              "benchmark_delta_pp": 0.0, "_comment": "Durchschnittliche Veränderung über alle Segmente der Dimension (in pp * 100)",
+              "confidence": "hoch"
+            }
+          ]
+        },
+        "interpretation": [
+          "Der **Gesamtanteil** liegt bei **[X]%** (Anstieg: **+[Y] pp**). Der **Benchmark** zeigt zum Vergleich, wie sich der Anteil in anderen Branchen/Regionen durchschnittlich entwickelt hat.",
+          "**Überdurchschnittlich:** [Dimension] – [Segment] liegt **[Z] pp** über dem [Dimension]-Durchschnitt (Confidence: [Level]).",
+          "**Unterdurchschnittlich:** [Dimension] – [Segment] liegt **[Z] pp** unter dem [Dimension]-Durchschnitt (Confidence: [Level]).",
+          "Für die Highlight-Auswahl wurden Segmente mit **solider Datenbasis** (primär n≥10) priorisiert."
+        ]
+      },
+      {
+        "id": "impl_platform",
+        "title": "Software- / Plattformentwicklung – Top-Entwicklungen",
+        "subtitle": "Gesamtanteil an allen Vergaben",
+        "value": 0.0, "_comment_value": "Gesamtanteil der Kategorie in der aktuellen Periode (0.0-1.0)",
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "detailData": {
+          "method": "Vergleich der Veränderung (pp) in einem Segment mit der durchschnittlichen Veränderung über alle Segmente derselben Dimension (Branche oder Region) in der jeweiligen Periode.",
+          "items": [
+            {
+              "title": "[Dimension] – [Segment Name]",
+              "delta_vs_benchmark_pp": 0.0,
+              "focus_delta_pp": 0.0,
+              "benchmark_delta_pp": 0.0,
+              "confidence": "hoch"
+            }
+          ]
+        },
+        "interpretation": [
+          "Der **Gesamtanteil** liegt bei **[X]%** (Anstieg: **+[Y] pp**). Der **Benchmark** zeigt zum Vergleich, wie sich der Anteil in anderen Branchen/Regionen durchschnittlich entwickelt hat.",
+          "**Überdurchschnittlich:** [Dimension] – [Segment] liegt **[Z] pp** über dem [Dimension]-Durchschnitt (Confidence: [Level]).",
+          "Für die Highlight-Auswahl wurden Segmente mit **solider Datenbasis** (primär n≥10) priorisiert."
+        ]
+      }
+    ],
+    "otherInsights": []
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "_comment": "Exakte Kopie der Struktur von YTD, aber Daten basieren auf Quartalsvergleich (Aktuelles Quartal vs. Vorquartal).",
+    "executiveSummaryPoints": [],
+    "topInsights": [],
+    "otherInsights": []
+  }
+}

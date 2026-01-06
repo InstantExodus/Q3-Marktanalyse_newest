@@ -1,0 +1,1656 @@
+{
+  "_GPT_SYSTEM_INSTRUCTIONS_": "Du bist ein Senior Market Analyst. Fülle dieses JSON basierend auf dem PowerBI-Export. Halte dich STRIKT an die _calculation_logic_ und _source_column_ Anweisungen. Dein Output ist NUR das valide JSON.",
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "Q1-Q3 2025",
+    "previousPeriodLabel": "Q1-Q3 2024",
+    "executiveSummaryPoints": [
+      {
+        "title": "Marktaktivität",
+        "icon": "graph",
+        "description": "**159 Vergaben** in Q1-Q3 2025 vs. 117 im Vorjahr (**+35,9%**). Konsistentes Wachstum über alle drei Quartale hinweg."
+      },
+      {
+        "title": "KI-Fokus",
+        "icon": "robot",
+        "description": "Primär-KI-Anteil steigt auf **37,7%** (Δ **+6,9 pp**). Absolut: **60 KI-Projekte** vs. 36 im Vorjahr – ein Zuwachs von 67%."
+      },
+      {
+        "title": "Strategische Beschaffung",
+        "icon": "file",
+        "description": "Trend zur Bündelung: Rahmenvertragsanteil erreicht **30,2%** (Δ **+6,3 pp**). Ø Losanzahl steigt auf **6,5** (Vorjahr: 5,7)."
+      },
+      {
+        "title": "Auftraggeber-Dynamik",
+        "icon": "building",
+        "description": "**Beschaffungsamt BMI** und **BG-Phoenics** führen (je 5). Markt diversifiziert: Top-5-Konzentration sinkt auf **13%** (Vorjahr: 19%)."
+      },
+      {
+        "title": "Regionale Verteilung",
+        "icon": "map",
+        "description": "**Bund** dominiert mit **27%**, gefolgt von **NRW** (17,6%) und **Bayern** (10,7%). Bayern mit stärkstem Zuwachs: Δ **+6,4 pp**."
+      },
+      {
+        "title": "Sektorale Verschiebung",
+        "icon": "building",
+        "description": "**Gesundheitswesen** wächst überproportional auf 17,6% (Δ **+10,8 pp**). Öffentliche Verwaltung weiterhin führend, aber mit Anteilsrückgang."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "gen_activity",
+        "title": "Ausschreibungsaktivität",
+        "subtitle": "Marktanalyse Metrik",
+        "value": 159,
+        "delta": 35.9,
+        "valueType": "count",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "QuartalJahr",
+        "_calculation_logic": "Count Rows pro Periode.",
+        "interpretation": [
+          "Marktexpansion: **159** Ausschreibungen in Q1-Q3 2025 vs. **117** im Vorjahr (**+42 Vergaben**, +35,9%).",
+          "Quartalsverteilung 2025: Q1 (36), Q2 (61), Q3 (62) – Aktivität im Jahresverlauf zunehmend.",
+          "Das Wachstum verteilt sich konsistent über alle Quartale, kein saisonaler Ausreißer erkennbar."
+        ],
+        "calculationNote": "Anzahl der identifizierten Vergaben pro Zeitraum. Gezählt werden alle Einträge mit gültigem Bekanntmachungsdatum im jeweiligen Quartal.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "bars": [
+            {
+              "window": "Q1-Q3 2024",
+              "count_tenders": 117
+            },
+            {
+              "window": "Q1-Q3 2025",
+              "count_tenders": 159
+            }
+          ],
+          "quarterlyBreakdown": [
+            {
+              "quarter": "Q1 2025",
+              "count": 36
+            },
+            {
+              "quarter": "Q2 2025",
+              "count": 61
+            },
+            {
+              "quarter": "Q3 2025",
+              "count": 62
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_project_scope",
+        "title": "Projekt-Dimensionen",
+        "subtitle": "Volumen & Laufzeit",
+        "value": 1650750,
+        "delta": 106.3,
+        "valueType": "currency",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "Vol. €; Beginn; Ende",
+        "_calculation_logic": "Median(Vol. €) wo > 0. Quote = Count(Vol>0)/Total. Duration = Median(Ende - Beginn) in Monaten.",
+        "interpretation": [
+          "Volumensteigerung: Median-Volumen verdoppelt sich auf **1,65 Mio. €** (Vorjahr: 800.000 €, **+106%**).",
+          "Volumenangabe verfügbar bei **32,7%** der Ausschreibungen (Vorjahr: 36,8%) – eingeschränkte Datenbasis.",
+          "Median-Laufzeit stabil bei **24 Monaten** – Projektumfänge werden größer, nicht länger."
+        ],
+        "calculationNote": "Median des Auftragsvolumens für Ausschreibungen mit Volumenangabe > 0. Laufzeit = Differenz zwischen Beginn- und Enddatum in Monaten. Ausreißer über 10 Jahre werden ausgeschlossen.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "type": "project_dimensions",
+          "dimensions": {
+            "volume": {
+              "current": 1650750,
+              "ref": 800000,
+              "quote_current": 32.7,
+              "quote_ref": 36.8,
+              "quote_note": "Niedrige Angabequote – Volumen-Trends mit Vorsicht interpretieren"
+            },
+            "duration": {
+              "current": 24.0,
+              "ref": 24.0,
+              "unit": "Monate"
+            }
+          }
+        }
+      },
+      {
+        "id": "gen_award_criteria",
+        "title": "Zuschlagskriterien",
+        "subtitle": "Gewichtung Preis vs. Qualität",
+        "value": 40.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Zuschlagskriterium_Preis_Anteil_PERCENT",
+        "_calculation_logic": "Median der Spalte. Qualität = 100 - Preis. Leere Felder ignoriert.",
+        "interpretation": [
+          "Stabile Bewertung: Der Median der Preisgewichtung verharrt konstant bei **40,0%** (unverändert zum Vorjahr).",
+          "Qualitätsgewichtung entsprechend bei **60%** – Qualität bleibt das dominierende Entscheidungskriterium.",
+          "Keine Verschiebung in der Vergabepraxis erkennbar."
+        ],
+        "calculationNote": "Median der prozentualen Preisgewichtung aus allen Ausschreibungen mit verfügbarer Angabe. Qualitätsanteil = 100% - Preisanteil.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "dumbbell": [
+            {
+              "label": "Preis-Gewichtung",
+              "value_ref": 40.0,
+              "value_current": 40.0
+            },
+            {
+              "label": "Qualitäts-Gewichtung",
+              "value_ref": 60.0,
+              "value_current": 60.0
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_ai_primary",
+        "title": "Primär-KI-Anteil",
+        "subtitle": "Anteil in Q1-Q3 2025",
+        "value": 37.7,
+        "delta": 6.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "KI_Primärprojekt (Binär 0/1)",
+        "_calculation_logic": "Sum(KI_Primärprojekt) / Count(*).",
+        "interpretation": [
+          "KI-Fokus verstärkt sich: **37,7%** Primär-KI-Anteil (Vorjahr: **30,8%**, Δ +6,9 pp).",
+          "Absolut: **60 KI-Projekte** vs. 36 im Vorjahr – ein Zuwachs von **+67%**.",
+          "Der Anstieg signalisiert eine strukturelle Verschiebung hin zu KI als Kernbestandteil der öffentlichen IT-Beschaffung."
+        ],
+        "calculationNote": "Anteil der als Primär-KI-Projekt klassifizierten Ausschreibungen an der Gesamtzahl. Die Klassifizierung erfolgt anhand des Projektgegenstands und der geforderten Leistungen.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "barData": [
+            {
+              "name": "Q1-Q3 2024",
+              "value": 30.8,
+              "n": 36
+            },
+            {
+              "name": "Q1-Q3 2025",
+              "value": 37.7,
+              "n": 60
+            }
+          ]
+        }
+      },
+      {
+        "id": "gen_framework",
+        "title": "Rahmenverträge",
+        "subtitle": "Anteil & Lose",
+        "value": 30.2,
+        "delta": 6.3,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Rahmenvertrag (Binär); Lose (Integer)",
+        "_calculation_logic": "Share = Sum(Rahmenvertrag)/Count(*). AvgLose = Average(Lose) WHERE Rahmenvertrag=1 AND Lose>0.",
+        "interpretation": [
+          "Trend zur Bündelung: Rahmenvertragsanteil steigt auf **30,2%** (Vorjahr: **23,9%**, Δ +6,3 pp).",
+          "Absolut: **48 Rahmenverträge** vs. 28 im Vorjahr (+71%).",
+          "Höhere Granularität: Ø Lose pro RV steigt auf **6,5** (Vorjahr: 5,7) – mehr Teillose pro Vertrag."
+        ],
+        "calculationNote": "Anteil der als Rahmenvertrag gekennzeichneten Ausschreibungen an der Gesamtzahl. Durchschnittliche Losanzahl nur für Rahmenverträge mit Losangabe > 0 berechnet.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "frameworkShare": {
+            "barData": [
+              {
+                "name": "Q1-Q3 2024",
+                "value": 23.9,
+                "n": 28
+              },
+              {
+                "name": "Q1-Q3 2025",
+                "value": 30.2,
+                "n": 48
+              }
+            ]
+          },
+          "lotsAnalysis": {
+            "title": "Ø Lose pro Rahmenvertrag",
+            "current": {
+              "avgLots": 6.5,
+              "n_with_lots": 17,
+              "period": "Q1-Q3 2025"
+            },
+            "previous": {
+              "avgLots": 5.7,
+              "n_with_lots": 7,
+              "period": "Q1-Q3 2024"
+            },
+            "delta": 0.8,
+            "interpretation": "Steigende Losanzahl deutet auf differenziertere Vergabestrategien hin – mehr Anbieter können sich auf Teillose bewerben."
+          }
+        }
+      },
+      {
+        "id": "gen_top_clients",
+        "title": "Top Auftraggeber",
+        "subtitle": "Power Ranking",
+        "value": 5,
+        "delta": 0.0,
+        "valueType": "count",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "previewData": [
+            { "label": "Top nach Anzahl", "value": "Beschaffungsamt BMI", "subValue": "5 Ausschreibungen" },
+            { "label": "Top nach Volumen", "value": "Beschaffungsamt BMI", "subValue": "1,44 Mrd. €" }
+        ],
+        "_source_column": "Auftraggeber; Rahmenvertrag; Vol. €",
+        "_calculation_logic": "Multi-dimensionale Analyse: Anzahl, RV-Status, Volumen, YoY-Veränderung.",
+        "interpretation": [
+          "**Beschaffungsamt BMI** und **BG-Phoenics** führen mit je 5 Ausschreibungen – unterschiedliche Profile: BMI volumenorientiert (1,4 Mrd. €), BG-Phoenics RV-fokussiert.",
+          "Marktdiversifizierung: Top-5-Konzentration sinkt auf **13%** (Vorjahr: 19%). Mehr Auftraggeber treten in den Markt.",
+          "Dynamik: **EnBW** (neu, +4), **gematik** (+2) als Winner. **Bundesnetzagentur**, **Umweltbundesamt** (je -5) als Loser."
+        ],
+        "calculationNote": "Power Ranking basiert auf mehreren Dimensionen: Anzahl, RV-Anteil, Volumen, YoY-Veränderung. Volumen-Ranking unter Vorbehalt der niedrigen Angabequote (32,7%).",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "_schema_note": "Power Ranking Struktur – wiederverwendbar für jedes Quartal",
+          "topByCount": {
+            "title": "Top 5 nach Anzahl",
+            "description": "Auftraggeber mit den meisten Ausschreibungen",
+            "items": [
+              {
+                "rank": 1,
+                "name": "Beschaffungsamt des BMI",
+                "count": 5,
+                "share_pct": 3.1,
+                "rv_count": 2,
+                "delta_vs_ref": 2
+              },
+              {
+                "rank": 2,
+                "name": "BG-Phoenics GmbH",
+                "count": 5,
+                "share_pct": 3.1,
+                "rv_count": 3,
+                "delta_vs_ref": 3
+              },
+              {
+                "rank": 3,
+                "name": "EnBW Energie Baden-Württemberg AG",
+                "count": 4,
+                "share_pct": 2.5,
+                "rv_count": 3,
+                "delta_vs_ref": 4
+              },
+              {
+                "rank": 4,
+                "name": "gematik",
+                "count": 3,
+                "share_pct": 1.9,
+                "rv_count": 0,
+                "delta_vs_ref": 2
+              },
+              {
+                "rank": 5,
+                "name": "Hessische Zentrale für Datenverarbeitung",
+                "count": 3,
+                "share_pct": 1.9,
+                "rv_count": 2,
+                "delta_vs_ref": 0
+              }
+            ]
+          },
+          "topByFramework": {
+            "title": "Top 5 RV-Auftraggeber",
+            "description": "Auftraggeber mit den meisten Rahmenverträgen",
+            "items": [
+              {
+                "rank": 1,
+                "name": "BG-Phoenics GmbH",
+                "rv_count": 3
+              },
+              {
+                "rank": 2,
+                "name": "EnBW Energie Baden-Württemberg AG",
+                "rv_count": 3
+              },
+              {
+                "rank": 3,
+                "name": "Beschaffungsamt des BMI",
+                "rv_count": 2
+              },
+              {
+                "rank": 4,
+                "name": "BARMER",
+                "rv_count": 2
+              },
+              {
+                "rank": 5,
+                "name": "Stadt Wien",
+                "rv_count": 2
+              }
+            ]
+          },
+          "topByVolume": {
+            "title": "Top 5 nach Volumen",
+            "description": "Auftraggeber mit höchstem kumuliertem Auftragsvolumen",
+            "dataQualityNote": "HINWEIS: Volumenangabe nur bei 52/159 (32,7%) der Vergaben verfügbar. Ranking mit Vorsicht interpretieren.",
+            "items": [
+              {
+                "rank": 1,
+                "name": "Beschaffungsamt des BMI",
+                "total_volume_mio": 1439.3,
+                "n_with_volume": 4
+              },
+              {
+                "rank": 2,
+                "name": "European Commission, DG DIGIT",
+                "total_volume_mio": 541.1,
+                "n_with_volume": 1
+              },
+              {
+                "rank": 3,
+                "name": "EnBW Energie Baden-Württemberg AG",
+                "total_volume_mio": 409.0,
+                "n_with_volume": 4
+              },
+              {
+                "rank": 4,
+                "name": "Staatsbetrieb Sächsische Informatik Dienste",
+                "total_volume_mio": 170.0,
+                "n_with_volume": 1
+              },
+              {
+                "rank": 5,
+                "name": "Bundesbeschaffung GmbH (A)",
+                "total_volume_mio": 141.0,
+                "n_with_volume": 1
+              }
+            ]
+          },
+          "dynamics": {
+            "title": "Marktdynamik (YoY-Veränderung)",
+            "winners": {
+              "title": "Top 5 Winner",
+              "description": "Größter absoluter Zuwachs gegenüber Vorjahr",
+              "items": [
+                {
+                  "name": "EnBW Energie Baden-Württemberg AG",
+                  "delta": 4,
+                  "count_ref": 0,
+                  "count_current": 4,
+                  "status": "neu"
+                },
+                {
+                  "name": "BG-Phoenics GmbH",
+                  "delta": 3,
+                  "count_ref": 2,
+                  "count_current": 5,
+                  "status": "wachsend"
+                },
+                {
+                  "name": "gematik",
+                  "delta": 2,
+                  "count_ref": 1,
+                  "count_current": 3,
+                  "status": "wachsend"
+                },
+                {
+                  "name": "Gewobag",
+                  "delta": 2,
+                  "count_ref": 0,
+                  "count_current": 2,
+                  "status": "neu"
+                },
+                {
+                  "name": "gkv informatik GbR",
+                  "delta": 2,
+                  "count_ref": 0,
+                  "count_current": 2,
+                  "status": "neu"
+                }
+              ]
+            },
+            "losers": {
+              "title": "Top 5 Loser",
+              "description": "Größter absoluter Rückgang gegenüber Vorjahr",
+              "items": [
+                {
+                  "name": "Umweltbundesamt",
+                  "delta": -5,
+                  "count_ref": 5,
+                  "count_current": 0,
+                  "status": "ausgestiegen"
+                },
+                {
+                  "name": "Bundesnetzagentur",
+                  "delta": -5,
+                  "count_ref": 5,
+                  "count_current": 0,
+                  "status": "ausgestiegen"
+                },
+                {
+                  "name": "GIZ GmbH",
+                  "delta": -3,
+                  "count_ref": 6,
+                  "count_current": 3,
+                  "status": "rückläufig"
+                },
+                {
+                  "name": "KfW Bankengruppe",
+                  "delta": -3,
+                  "count_ref": 3,
+                  "count_current": 0,
+                  "status": "ausgestiegen"
+                },
+                {
+                  "name": "Bundesdruckerei",
+                  "delta": -3,
+                  "count_ref": 3,
+                  "count_current": 0,
+                  "status": "ausgestiegen"
+                }
+              ]
+            }
+          },
+          "concentration": {
+            "title": "Marktkonzentration",
+            "top5_share_current": 13.2,
+            "top5_share_ref": 19.0,
+            "delta_pp": -5.8,
+            "interpretation": "Sinkende Top-5-Konzentration deutet auf Marktdiversifizierung hin – mehr Auftraggeber treten in den KI-Markt ein."
+          }
+        }
+      },
+      {
+        "id": "gen_region",
+        "title": "Regionen",
+        "subtitle": "Top: Bund, 27.0%",
+        "value": 27.0,
+        "delta": -2.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Endkunden-Region",
+        "_calculation_logic": "Group by Region, Count/Total * 100. Alle Regionen inkl. Nullwerte.",
+        "_regions_definition": "16 Bundesländer + Bund + Österreich + Schweiz + International",
+        "interpretation": [
+          "**Bund** dominiert weiterhin mit **27,0%** (43 Ausschreibungen), jedoch mit relativem Rückgang (Δ -2,9 pp).",
+          "**Bayern** mit stärkstem Zuwachs: **+6,4 pp** (5→17 Ausschreibungen) – signifikante regionale Verschiebung.",
+          "**3 neue Regionen** in 2025: Hamburg, Mecklenburg-Vorpommern, Rheinland-Pfalz. **2 Regionen** ohne Aktivität: Schleswig-Holstein, Thüringen."
+        ],
+        "calculationNote": "Anteil der Ausschreibungen pro Region an der Gesamtzahl. Alle 16 Bundesländer + Bund + AT/CH/International werden geführt, auch bei n=0.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": {
+            "detail": "43/159 Bund in Q1-Q3 2025"
+          },
+          "bars": [
+            {
+              "label": "Bund",
+              "value_pct": 27.0,
+              "delta_pp": -2.9,
+              "n_current": 43,
+              "n_ref": 35,
+              "confidence": "hoch"
+            },
+            {
+              "label": "Nordrhein-Westfalen",
+              "value_pct": 17.6,
+              "delta_pp": 1.4,
+              "n_current": 28,
+              "n_ref": 19,
+              "confidence": "hoch"
+            },
+            {
+              "label": "Bayern",
+              "value_pct": 10.7,
+              "delta_pp": 6.4,
+              "n_current": 17,
+              "n_ref": 5,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Berlin",
+              "value_pct": 8.2,
+              "delta_pp": 1.3,
+              "n_current": 13,
+              "n_ref": 8,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Baden-Württemberg",
+              "value_pct": 5.7,
+              "delta_pp": 3.1,
+              "n_current": 9,
+              "n_ref": 3,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Niedersachsen",
+              "value_pct": 5.7,
+              "delta_pp": -2.0,
+              "n_current": 9,
+              "n_ref": 9,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Hessen",
+              "value_pct": 4.4,
+              "delta_pp": -0.7,
+              "n_current": 7,
+              "n_ref": 6,
+              "confidence": "mittel"
+            },
+            {
+              "label": "International",
+              "value_pct": 3.8,
+              "delta_pp": -5.6,
+              "n_current": 6,
+              "n_ref": 11,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Rheinland-Pfalz",
+              "value_pct": 3.8,
+              "delta_pp": 3.8,
+              "n_current": 6,
+              "n_ref": 0,
+              "confidence": "niedrig",
+              "note": "Neu in 2025"
+            },
+            {
+              "label": "Brandenburg",
+              "value_pct": 3.1,
+              "delta_pp": 0.6,
+              "n_current": 5,
+              "n_ref": 3,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Sachsen",
+              "value_pct": 2.5,
+              "delta_pp": -2.6,
+              "n_current": 4,
+              "n_ref": 6,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Sachsen-Anhalt",
+              "value_pct": 1.9,
+              "delta_pp": -0.7,
+              "n_current": 3,
+              "n_ref": 3,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Österreich",
+              "value_pct": 1.9,
+              "delta_pp": 1.0,
+              "n_current": 3,
+              "n_ref": 1,
+              "confidence": "sehr_niedrig"
+            },
+            {
+              "label": "Hamburg",
+              "value_pct": 1.3,
+              "delta_pp": 1.3,
+              "n_current": 2,
+              "n_ref": 0,
+              "confidence": "sehr_niedrig",
+              "note": "Neu in 2025"
+            },
+            {
+              "label": "Saarland",
+              "value_pct": 1.3,
+              "delta_pp": -0.5,
+              "n_current": 2,
+              "n_ref": 2,
+              "confidence": "sehr_niedrig"
+            },
+            {
+              "label": "Mecklenburg-Vorpommern",
+              "value_pct": 0.6,
+              "delta_pp": 0.6,
+              "n_current": 1,
+              "n_ref": 0,
+              "confidence": "sehr_niedrig",
+              "note": "Neu in 2025"
+            },
+            {
+              "label": "Schweiz",
+              "value_pct": 0.6,
+              "delta_pp": -1.9,
+              "n_current": 1,
+              "n_ref": 3,
+              "confidence": "sehr_niedrig"
+            },
+            {
+              "label": "Schleswig-Holstein",
+              "value_pct": 0.0,
+              "delta_pp": -1.7,
+              "n_current": 0,
+              "n_ref": 2,
+              "confidence": "keine_daten",
+              "note": "Keine Aktivität in 2025"
+            },
+            {
+              "label": "Thüringen",
+              "value_pct": 0.0,
+              "delta_pp": -0.9,
+              "n_current": 0,
+              "n_ref": 1,
+              "confidence": "keine_daten",
+              "note": "Keine Aktivität in 2025"
+            },
+            {
+              "label": "Bremen",
+              "value_pct": 0.0,
+              "delta_pp": 0.0,
+              "n_current": 0,
+              "n_ref": 0,
+              "confidence": "keine_daten",
+              "note": "Keine Aktivität in beiden Perioden"
+            }
+          ],
+          "periodExclusive": {
+            "title": "Periodenspezifische Aktivität",
+            "onlyInCurrent": {
+              "label": "Neu in Q1-Q3 2025",
+              "regions": [
+                "Hamburg",
+                "Mecklenburg-Vorpommern",
+                "Rheinland-Pfalz"
+              ],
+              "interpretation": "Drei Regionen treten erstmals mit KI-Ausschreibungen in Erscheinung."
+            },
+            "onlyInPrevious": {
+              "label": "Nicht mehr aktiv in Q1-Q3 2025",
+              "regions": [
+                "Schleswig-Holstein",
+                "Thüringen"
+              ],
+              "interpretation": "Zwei Regionen mit Vorjahresaktivität zeigen keine Ausschreibungen in der aktuellen Periode."
+            }
+          },
+          "inactiveRegions": {
+            "title": "Regionen ohne Aktivität",
+            "description": "Keine Ausschreibungen in beiden Vergleichsperioden",
+            "regions": [
+              "Bremen"
+            ],
+            "interpretation": "Bremen verzeichnet in beiden Perioden keine identifizierten KI-Ausschreibungen."
+          },
+          "topMovers": {
+            "winners": [
+              {
+                "label": "Bayern",
+                "delta_pp": 6.4,
+                "delta_n": 12,
+                "confidence": "mittel"
+              },
+              {
+                "label": "Rheinland-Pfalz",
+                "delta_pp": 3.8,
+                "delta_n": 6,
+                "confidence": "niedrig",
+                "note": "Neu"
+              },
+              {
+                "label": "Baden-Württemberg",
+                "delta_pp": 3.1,
+                "delta_n": 6,
+                "confidence": "niedrig"
+              }
+            ],
+            "losers": [
+              {
+                "label": "International",
+                "delta_pp": -5.6,
+                "delta_n": -5,
+                "confidence": "mittel"
+              },
+              {
+                "label": "Bund",
+                "delta_pp": -2.9,
+                "delta_n": 8,
+                "confidence": "hoch",
+                "note": "Relativer Rückgang trotz absoluten Wachstums"
+              },
+              {
+                "label": "Sachsen",
+                "delta_pp": -2.6,
+                "delta_n": -2,
+                "confidence": "niedrig"
+              }
+            ]
+          },
+          "dataQualityNote": "Basis: 159 Ausschreibungen (Q1-Q3 2025) vs. 117 (Q1-Q3 2024)",
+          "tooltipHint": "Für Datenbasis über Confidence-Indikator hovern"
+        },
+        "_rendering_instructions": {
+          "bar_chart": "Horizontales Balkendiagramm, sortiert nach value_pct absteigend",
+          "confidence_indicator": "Farbcodierter Punkt oder Badge neben jedem Balken basierend auf confidence-Wert",
+          "confidence_hover": "Bei Hover über den Confidence-Indikator (Punkt/Badge) soll ein Tooltip erscheinen mit: 'Datenbasis: n_current Vergaben (aktuell) vs. n_ref (Vorperiode)'",
+          "confidence_colors": {
+            "hoch": "#34C759 (grün) - n ≥ 20 in beiden Perioden",
+            "mittel": "#FFCC00 (gelb) - n ≥ 10 in mindestens einer Periode",
+            "niedrig": "#E85A1B (orange) - n ≥ 5 in mindestens einer Periode",
+            "sehr_niedrig": "#FF3B30 (rot) - n < 5 in beiden Perioden",
+            "keine_daten": "#86868B (grau) - n = 0"
+          }
+        }
+      },
+      {
+        "id": "gen_branche",
+        "title": "Branchen (Top 10)",
+        "subtitle": "Top: Öffentliche Verwaltung, 32,7%",
+        "value": 32.7,
+        "delta": -15.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "Branche_Auftraggeber_KAT",
+        "_calculation_logic": "Group by Branche, Count/Total * 100. Top 10 nach aktuellem Anteil.",
+        "interpretation": [
+          "**Gesundheitswesen** mit überproportionalem Wachstum: **+10,8 pp** (8→28 Ausschreibungen) – Datenbasis mittel, Trend belastbar.",
+          "**Öffentliche Verwaltung** bleibt führend (32,7%), aber mit relativem Rückgang (**-15,2 pp**) bei hoher Datenbasis – strukturelle Diversifizierung.",
+          "**Energie** und **Verkehr** gewinnen an Gewicht (+3,1 pp bzw. +4,2 pp), jedoch niedrige Absolutzahlen – Trends noch nicht gefestigt."
+        ],
+        "calculationNote": "Anteil der Ausschreibungen pro Branche an der Gesamtzahl. Die Branchenzuordnung erfolgt basierend auf dem Auftraggeber. Confidence-Level basiert auf n in beiden Perioden.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": {
+            "detail": "52/159 Öffentliche Verwaltung in Q1-Q3 2025"
+          },
+          "bars": [
+            {
+              "label": "Öffentliche Verwaltung",
+              "value_pct": 32.7,
+              "delta_pp": -15.2,
+              "n_current": 52,
+              "n_ref": 56,
+              "delta_n": -4,
+              "confidence": "hoch"
+            },
+            {
+              "label": "Gesundheitswesen",
+              "value_pct": 17.6,
+              "delta_pp": 10.8,
+              "n_current": 28,
+              "n_ref": 8,
+              "delta_n": 20,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Bildung und Forschung",
+              "value_pct": 13.8,
+              "delta_pp": 7.9,
+              "n_current": 22,
+              "n_ref": 7,
+              "delta_n": 15,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Energie",
+              "value_pct": 5.7,
+              "delta_pp": 3.1,
+              "n_current": 9,
+              "n_ref": 3,
+              "delta_n": 6,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Verkehr und Mobilität",
+              "value_pct": 5.0,
+              "delta_pp": 4.2,
+              "n_current": 8,
+              "n_ref": 1,
+              "delta_n": 7,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Umwelt und Nachhaltigkeit",
+              "value_pct": 3.8,
+              "delta_pp": -0.5,
+              "n_current": 6,
+              "n_ref": 5,
+              "delta_n": 1,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Finanzwesen",
+              "value_pct": 3.1,
+              "delta_pp": -2.0,
+              "n_current": 5,
+              "n_ref": 6,
+              "delta_n": -1,
+              "confidence": "mittel"
+            },
+            {
+              "label": "Tourismus",
+              "value_pct": 3.1,
+              "delta_pp": 1.4,
+              "n_current": 5,
+              "n_ref": 2,
+              "delta_n": 3,
+              "confidence": "niedrig"
+            },
+            {
+              "label": "Informationstechnologie",
+              "value_pct": 3.1,
+              "delta_pp": -2.0,
+              "n_current": 5,
+              "n_ref": 6,
+              "delta_n": -1,
+              "confidence": "mittel"
+            },
+            {
+              "label": "IT-Sicherheit",
+              "value_pct": 1.9,
+              "delta_pp": 1.9,
+              "n_current": 3,
+              "n_ref": 0,
+              "delta_n": 3,
+              "confidence": "niedrig"
+            }
+          ],
+          "topMovers": {
+            "winners": [
+              {
+                "label": "Gesundheitswesen",
+                "delta_pp": 10.8,
+                "delta_n": 20,
+                "confidence": "mittel",
+                "interpretation": "Stärkster Zuwachs – KI-Investitionen im Gesundheitssektor nehmen deutlich zu."
+              },
+              {
+                "label": "Bildung und Forschung",
+                "delta_pp": 7.9,
+                "delta_n": 15,
+                "confidence": "mittel",
+                "interpretation": "Verdreifachung der Aktivität – Forschungseinrichtungen treiben KI-Adoption."
+              },
+              {
+                "label": "Verkehr und Mobilität",
+                "delta_pp": 4.2,
+                "delta_n": 7,
+                "confidence": "niedrig",
+                "interpretation": "Starkes relatives Wachstum, aber kleine Basis – Trend noch nicht gefestigt."
+              }
+            ],
+            "losers": [
+              {
+                "label": "Öffentliche Verwaltung",
+                "delta_pp": -15.2,
+                "delta_n": -4,
+                "confidence": "hoch",
+                "interpretation": "Relativer Rückgang bei stabilen Absolutzahlen – Markt diversifiziert sich weg von der Kernverwaltung."
+              },
+              {
+                "label": "Luft- und Raumfahrt",
+                "delta_pp": -3.0,
+                "delta_n": -3,
+                "confidence": "niedrig",
+                "interpretation": "Kleine Basis, Trend unsicher."
+              },
+              {
+                "label": "Finanzwesen",
+                "delta_pp": -2.0,
+                "delta_n": -1,
+                "confidence": "mittel",
+                "interpretation": "Leichter Rückgang bei stabiler Basis."
+              }
+            ]
+          },
+          "dataQualityNote": "Basis: 159 Ausschreibungen (Q1-Q3 2025) vs. 117 (Q1-Q3 2024)",
+          "tooltipHint": "Für Datenbasis über Confidence-Indikator hovern"
+        },
+        "_rendering_instructions": {
+          "bar_chart": "Horizontales Balkendiagramm, sortiert nach value_pct absteigend",
+          "confidence_indicator": "Farbcodierter Punkt oder Badge neben jedem Balken basierend auf confidence-Wert",
+          "confidence_hover": "Bei Hover über den Confidence-Indikator (Punkt/Badge) soll ein Tooltip erscheinen mit: 'Datenbasis: n_current Vergaben (aktuell) vs. n_ref (Vorperiode)'",
+          "confidence_colors": {
+            "hoch": "#34C759 (grün) - n ≥ 20 in beiden Perioden",
+            "mittel": "#FFCC00 (gelb) - n ≥ 10 in mindestens einer Periode",
+            "niedrig": "#E85A1B (orange) - n ≥ 5 in mindestens einer Periode",
+            "sehr_niedrig": "#FF3B30 (rot) - n < 5 in beiden Perioden",
+            "keine_daten": "#86868B (grau) - n = 0"
+          }
+        }
+      },
+      {
+        "id": "gen_leistungen",
+        "title": "Angefragte Leistungen",
+        "subtitle": "Top: Software-/Plattformentwicklung, 86,6%",
+        "value": 86.6,
+        "delta": 14.8,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "Liefergegenstand_KAT_1, Liefergegenstand_KAT_2, Liefergegenstand_KAT_3",
+        "_calculation_logic": "Für jede Leistungskategorie: Count(Nennungen dieser Kategorie in Periode) / Count(Ausschreibungen mit Leistungsangabe in Periode) * 100. Eine Ausschreibung kann mehrere Kategorien haben (Mehrfachnennung). Basis: Aggregierte Liefergegenstände-Tabelle mit QuartalJahr-Mapping.",
+        "_data_refresh_instructions": {
+          "step_1": "Lade Liefergegenstände-Export (Liefergegenstände, Anzahl von Wert, QuartalJahr)",
+          "step_2": "Aggregiere Anzahl pro Kategorie für YTD-Quartale (Q1-Q3)",
+          "step_3": "Berechne Basis n = Anzahl Ausschreibungen mit Leistungsangabe (aus Full Table)",
+          "step_4": "Berechne pro Kategorie: pct = Anzahl / n * 100",
+          "step_5": "Confidence: hoch (n≥20 beide Perioden), mittel (n≥10), niedrig (n≥5), sehr_niedrig (n<5)",
+          "step_6": "Sortiere bars nach pct_current absteigend",
+          "step_7": "Aktualisiere subtitle mit Top-Kategorie und Prozent"
+        },
+        "_rendering_instructions": {
+          "tooltip_behavior": "Bei Hover über eine Leistungskategorie (label im bars-Array) soll die zugehörige 'tooltip'-Beschreibung als Hover-Tooltip angezeigt werden.",
+          "tooltip_hint": "Am unteren Rand der Karte folgenden Hinweis anzeigen: 'Für Beschreibung der Cluster über Kategorie hovern'",
+          "bar_chart": "Horizontales Balkendiagramm, sortiert nach value_pct absteigend",
+          "confidence_indicator": "Farbcodierter Punkt oder Badge neben jedem Balken basierend auf confidence-Wert",
+          "confidence_hover": "Bei Hover über den Confidence-Indikator (Punkt/Badge) soll ein Tooltip erscheinen mit: 'Datenbasis: n_current Vergaben (aktuell) vs. n_ref (Vorperiode)'",
+          "confidence_colors": {
+            "hoch": "#34C759 (grün) - n ≥ 20 in beiden Perioden",
+            "mittel": "#FFCC00 (gelb) - n ≥ 10 in mindestens einer Periode",
+            "niedrig": "#E85A1B (orange) - n ≥ 5 in mindestens einer Periode",
+            "sehr_niedrig": "#FF3B30 (rot) - n < 5 in beiden Perioden",
+            "keine_daten": "#86868B (grau) - n = 0"
+          }
+        },
+        "interpretation": [
+          "Verschiebung zur Operationalisierung: **Betrieb und Wartung** mit stärkstem Zuwachs (**+18,4 pp**) – KI-Systeme gehen verstärkt in Produktion.",
+          "**PoC-Projekte** verzehnfachen sich (2→21, **+11,6 pp**) – Pilotphasen vor Rollout werden zum Standard.",
+          "**Forschung & Studien** rückläufig (**-6,1 pp**) – Markt bewegt sich von Konzeption zu Implementierung."
+        ],
+        "calculationNote": "Anteil der Ausschreibungen, die einen bestimmten Leistungscluster nachfragen. Mehrfachnennungen pro Ausschreibung möglich. Basis: 157 Ausschreibungen mit klassifizierten Leistungsangaben in Q1-Q3 2025 (98,7% Abdeckung).",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "sectionTitle": "Nachgefragte Leistungscluster",
+          "dataQualityNote": "Klassifizierungsquote: 98,7% (2025) vs. 94,0% (2024) – hohe Datenverfügbarkeit.",
+          "tooltipHint": "Für Cluster-Beschreibung über Kategorie hovern | Für Datenbasis über Confidence-Indikator hovern",
+          "bars": [
+            {
+              "label": "Software- / Plattformentwicklung",
+              "value_pct": 86.6,
+              "delta_pp": 14.8,
+              "n_current": 136,
+              "n_ref": 79,
+              "delta_n": 57,
+              "confidence": "hoch",
+              "tooltip": "Entwicklung von Basissoftware, APIs, Frameworks oder Plattformen, die KI-Anwendungen ermöglichen, integrieren oder orchestrieren (inkl. Konzeption, Design, Entwicklung, Test, Deployment)."
+            },
+            {
+              "label": "Beratung und Unterstützung im Bereich KI / IT",
+              "value_pct": 68.2,
+              "delta_pp": 6.3,
+              "n_current": 107,
+              "n_ref": 68,
+              "delta_n": 39,
+              "confidence": "hoch",
+              "tooltip": "Strategieberatung, Use-Case-Identifikation, Machbarkeitsstudien, Technologieauswahl, Architekturdesign, Projektmanagement für KI, Change Management, Ethik-Beratung."
+            },
+            {
+              "label": "Betrieb und Wartung von KI-Systemen",
+              "value_pct": 42.0,
+              "delta_pp": 18.4,
+              "n_current": 66,
+              "n_ref": 26,
+              "delta_n": 40,
+              "confidence": "hoch",
+              "tooltip": "Monitoring von KI-Modellen, Re-Training, Performance-Optimierung bestehender Lösungen, Incident Management."
+            },
+            {
+              "label": "Training & Enablement",
+              "value_pct": 23.6,
+              "delta_pp": -1.0,
+              "n_current": 37,
+              "n_ref": 27,
+              "delta_n": 10,
+              "confidence": "hoch",
+              "tooltip": "Schulungen, Workshops, Coachings zu KI-Methoden/-Tools für Fachanwender/Entwickler/Management, Kompetenzaufbau, Erstellung von Schulungsunterlagen."
+            },
+            {
+              "label": "Datenmanagement und -aufbereitung für KI",
+              "value_pct": 14.0,
+              "delta_pp": -0.5,
+              "n_current": 22,
+              "n_ref": 16,
+              "delta_n": 6,
+              "confidence": "mittel",
+              "tooltip": "Datenakquise, -integration, -bereinigung, -transformation, -annotation, Feature Engineering, Data Governance, Aufbau von Data Lakes/Data Warehouses für KI."
+            },
+            {
+              "label": "Proof of Concept (PoC) für KI-Anwendungen",
+              "value_pct": 13.4,
+              "delta_pp": 11.6,
+              "n_current": 21,
+              "n_ref": 2,
+              "delta_n": 19,
+              "confidence": "niedrig",
+              "tooltip": "Rapid Prototyping, Erstellung und Validierung von KI-Prototypen zur Risikominimierung und Potenzialabschätzung, Pilotprojekte."
+            },
+            {
+              "label": "Forschung & Studien zu KI",
+              "value_pct": 12.1,
+              "delta_pp": -6.1,
+              "n_current": 19,
+              "n_ref": 20,
+              "delta_n": -1,
+              "confidence": "mittel",
+              "tooltip": "Grundlagenforschung, angewandte Forschung, Erstellung von KI-bezogenen Studien, Marktanalysen, Trendscouting, wissenschaftliche Evaluation von KI-Methoden."
+            },
+            {
+              "label": "Sicherheits- & Compliance-Prüfungen",
+              "value_pct": 7.6,
+              "delta_pp": -0.5,
+              "n_current": 12,
+              "n_ref": 9,
+              "delta_n": 3,
+              "confidence": "niedrig",
+              "tooltip": "KI-Ethik-Audit, Bias-Analyse/-Mitigation, DSGVO-Konformität für KI, IT-Sicherheitsaudits, Zertifizierungsvorbereitung, Risikomanagement für KI."
+            }
+          ],
+          "topMovers": {
+            "winners": [
+              {
+                "label": "Betrieb und Wartung von KI-Systemen",
+                "delta_pp": 18.4,
+                "delta_n": 40,
+                "n_ref": 26,
+                "n_current": 66,
+                "confidence": "hoch",
+                "interpretation": "Stärkster Zuwachs – Fokus verlagert sich von Entwicklung zu Operationalisierung."
+              },
+              {
+                "label": "Software- / Plattformentwicklung",
+                "delta_pp": 14.8,
+                "delta_n": 57,
+                "n_ref": 79,
+                "n_current": 136,
+                "confidence": "hoch",
+                "interpretation": "Kernleistung festigt absolute Dominanz – fast 9 von 10 Vergaben fordern Entwicklung."
+              },
+              {
+                "label": "Proof of Concept (PoC) für KI-Anwendungen",
+                "delta_pp": 11.6,
+                "delta_n": 19,
+                "n_ref": 2,
+                "n_current": 21,
+                "confidence": "niedrig",
+                "interpretation": "Verzehnfachung der PoC-Nachfrage – Auftraggeber testen KI-Lösungen vor Rollout. (Vorsicht: niedrige Basis)"
+              }
+            ],
+            "losers": [
+              {
+                "label": "Forschung & Studien zu KI",
+                "delta_pp": -6.1,
+                "delta_n": -1,
+                "n_ref": 20,
+                "n_current": 19,
+                "confidence": "mittel",
+                "interpretation": "Relativer Rückgang bei stabilen Absolutzahlen – Konzeptphase scheint abgeschlossen."
+              },
+              {
+                "label": "Training & Enablement",
+                "delta_pp": -1.0,
+                "delta_n": 10,
+                "n_ref": 27,
+                "n_current": 37,
+                "confidence": "hoch",
+                "interpretation": "Absolut gewachsen, relativ stabil – Schulungsbedarf bleibt konstant."
+              },
+              {
+                "label": "Datenmanagement",
+                "delta_pp": -0.5,
+                "delta_n": 6,
+                "n_ref": 16,
+                "n_current": 22,
+                "confidence": "mittel",
+                "interpretation": "Stagnation im Marktanteil – Datenaufbereitung bleibt Nischenthema."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gen_references",
+        "title": "Geforderte Referenzen",
+        "subtitle": "Häufigste Anforderung: Keine spezifischen Referenzen",
+        "value": 53.5,
+        "delta": 5.7,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_column": "Referenz_KAT",
+        "_calculation_logic": "Group by Referenz_KAT, Count/Total * 100.",
+        "interpretation": [
+          "**53,5%** ohne spezifische Referenzforderungen (Δ +5,7 pp)",
+          "**Technische/IT-Projekte** als Referenz rückläufig: **27,0%** (Δ -8,4 pp).",
+          "**KI-Projektreferenzen** gewinnen leicht an Gewicht: **8,2%** (Δ +2,4 pp) – spezifische KI-Erfahrung wird häufiger gefordert."
+        ],
+        "calculationNote": "Anteil der Ausschreibungen pro Referenzkategorie. Die Kategorisierung erfolgt durch Analyse der Eignungskriterien in den Vergabeunterlagen.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": { "title": "Top Anforderung: Keine spezifischen", "detail": "85/159" },
+          "bars": [
+            { "label": "Keine spezifischen Referenzen gefordert", "value_pct": 53.5, "delta_pp": 5.7, "n_current": 85, "n_ref": 56 },
+            { "label": "Technische und IT-Projekte", "value_pct": 27.0, "delta_pp": -8.4, "n_current": 43, "n_ref": 41 },
+            { "label": "Allgemeine KI-Projekte", "value_pct": 8.2, "delta_pp": 2.4, "n_current": 13, "n_ref": 7 },
+            { "label": "Multidisziplinäre u. spezialisierte Projekte", "value_pct": 8.2, "delta_pp": 1.6, "n_current": 13, "n_ref": 8 },
+            { "label": "Allgemeine Anforderungen", "value_pct": 1.9, "delta_pp": -1.5, "n_current": 3, "n_ref": 4 }
+          ]
+        }
+      },
+      {
+        "id": "gen_vergabeordnung",
+        "title": "Vergabeordnung",
+        "subtitle": "Top: VgV, 57,9%",
+        "value": 57.9,
+        "delta": -1.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_column": "Vergabeordnung",
+        "_calculation_logic": "Group by Vergabeordnung, Count/Total * 100.",
+        "interpretation": [
+          "**VgV** (überschwellig): 57,9% (92 Ausschreibungen), leichter Rückgang (Δ -1,9 pp).",
+          "**UVgO** (unterschwellig): 40,9% (65 Ausschreibungen), entsprechender Zuwachs (Δ +2,4 pp).",
+          "**SektVO**: 1,3% (2), stabil. Keine wesentliche Verschiebung der Vergabepraxis."
+        ],
+        "calculationNote": "Anteil der Ausschreibungen pro Vergabeordnung an der Gesamtzahl. Die Zuordnung erfolgt basierend auf der in der Bekanntmachung genannten Rechtsgrundlage.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "items": [
+            { "name": "Vergabeverordnung (VgV)", "valueCurrent": 57.9, "valuePrevious": 59.8, "delta": -1.9, "countCurrent": 92, "nCurrent": 159, "countPrevious": 70, "nPrevious": 117 },
+            { "name": "Unterschwellenvergabeordnung (UVgO)", "valueCurrent": 40.9, "valuePrevious": 38.5, "delta": 2.4, "countCurrent": 65, "nCurrent": 159, "countPrevious": 45, "nPrevious": 117 },
+            { "name": "Sektorenverordnung (SektVO)", "valueCurrent": 1.3, "valuePrevious": 1.7, "delta": -0.4, "countCurrent": 2, "nCurrent": 159, "countPrevious": 2, "nPrevious": 117 }
+          ]
+        }
+      }
+    ],
+    "otherInsights": []
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "currentPeriodLabel": "Q3 2025",
+    "previousPeriodLabel": "Q2 2025",
+    "executiveSummaryPoints": [
+      {
+        "title": "Marktaktivität",
+        "icon": "graph",
+        "description": "**62 Vergaben** in Q3 2025 vs. 61 in Q2 – Aktivität auf stabilem Niveau (**+1,6%**)."
+      },
+      {
+        "title": "KI-Fokus",
+        "icon": "robot",
+        "description": "Primär-KI-Anteil bei **35,5%** (Δ **-1,0 pp**). Stabile KI-Durchdringung auf hohem Niveau."
+      },
+      {
+        "title": "Strategische Beschaffung",
+        "icon": "file",
+        "description": "Rahmenvertragsanteil **29,0%** (Δ -2,1 pp). Ø Lose steigt auf **7,6** (Q2: 6,5)."
+      },
+      {
+        "title": "Auftraggeber-Dynamik",
+        "icon": "building",
+        "description": "**BG-Phoenics** und **EnBW** führen Q3 (je 3). Neue Player: Planungsamt der Bundeswehr, Handwerkskammer Unterfranken."
+      },
+      {
+        "title": "Regionale Verteilung",
+        "icon": "map",
+        "description": "**Bund** stärkt Position auf **30,6%** (Δ +9,3 pp). **Bayern** mit deutlichem Rückgang (Δ -8,3 pp)."
+      },
+      {
+        "title": "Sektorale Verschiebung",
+        "icon": "building",
+        "description": "**Gesundheitswesen** festigt Position: 21,0% (Δ +5,2 pp). **Energie** gewinnt an Gewicht (Δ +4,8 pp)."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "gen_activity",
+        "title": "Ausschreibungsaktivität",
+        "subtitle": "Marktanalyse Metrik",
+        "value": 62,
+        "delta": 1.6,
+        "valueType": "count",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "interpretation": [
+          "Stabile Entwicklung: **62** Ausschreibungen in Q3 2025 vs. **61** in Q2 (**+1 Vergabe**).",
+          "Das Aktivitätsniveau konsolidiert sich nach dem starken Anstieg von Q1 (36) auf Q2 (61)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            { "window": "Q2 2025", "count_tenders": 61 },
+            { "window": "Q3 2025", "count_tenders": 62 }
+          ]
+        }
+      },
+      {
+        "id": "gen_project_scope",
+        "title": "Projekt-Dimensionen",
+        "subtitle": "Volumen & Laufzeit",
+        "value": 1500000,
+        "delta": 0.0,
+        "valueType": "currency",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "_source_column": "Vol. €; Beginn; Ende",
+        "interpretation": [
+          "Das Median-Volumen konsolidiert sich bei **1,5 Mio. €** (Q2: 1,5 Mio. €).",
+          "Volumenangabe verfügbar bei **30%** der Ausschreibungen in Q3.",
+          "Median-Laufzeit stabil bei **24 Monaten**."
+        ],
+        "calculationNote": "Median des Auftragsvolumens für Ausschreibungen mit Volumenangabe > 0.",
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "type": "project_dimensions",
+          "dimensions": {
+            "volume": { 
+              "current": 1500000, 
+              "ref": 1500000, 
+              "quote_current": 30.0, 
+              "quote_ref": 32.0,
+              "quote_note": "Volumen-Trend stabil bei begrenzter Datenbasis"
+            },
+            "duration": { "current": 24.0, "ref": 24.0, "unit": "Monate" }
+          }
+        }
+      },
+      {
+        "id": "gen_award_criteria",
+        "title": "Zuschlagskriterien",
+        "subtitle": "Gewichtung Preis vs. Qualität",
+        "value": 40.0,
+        "delta": 0.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "interpretation": [
+          "Konstante Bewertung: Der Median der Preisgewichtung bleibt auch im Quartalsvergleich bei **40,0%**.",
+          "Keine kurzfristige Verschiebung der Vergabekriterien erkennbar."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "dumbbell": [
+            { "label": "Preis-Gewichtung", "value_ref": 40.0, "value_current": 40.0 },
+            { "label": "Qualitäts-Gewichtung", "value_ref": 60.0, "value_current": 60.0 }
+          ]
+        }
+      },
+      {
+        "id": "gen_ai_primary",
+        "title": "Primär-KI-Anteil",
+        "subtitle": "Anteil in Q3 2025",
+        "value": 35.5,
+        "delta": -1.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Stabile KI-Durchdringung: **35,5%** Primär-KI-Anteil (Q2: 36,5%, Δ -1,0 pp).",
+          "Absolut: **22 KI-Projekte** in Q3 vs. 22 in Q2 – identisches Niveau."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "barData": [
+            { "name": "Q2 2025", "value": 36.5, "n": 22 },
+            { "name": "Q3 2025", "value": 35.5, "n": 22 }
+          ]
+        }
+      },
+      {
+        "id": "gen_framework",
+        "title": "Rahmenverträge",
+        "subtitle": "Anteil & Lose",
+        "value": 29.0,
+        "delta": -2.1,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "interpretation": [
+          "Rahmenvertragsanteil leicht rückläufig: **29,0%** (Q2: 31,1%, Δ -2,1 pp).",
+          "Absolut: **18 Rahmenverträge** in Q3 vs. 19 in Q2.",
+          "Ø Lose pro RV steigt auf **7,6** (Q2: 6,5) – differenziertere Vergabestruktur."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "frameworkShare": {
+            "barData": [
+              { "name": "Q2 2025", "value": 31.1, "n": 19 },
+              { "name": "Q3 2025", "value": 29.0, "n": 18 }
+            ]
+          },
+          "lotsAnalysis": {
+            "title": "Ø Lose pro Rahmenvertrag",
+            "current": { "avgLots": 7.6, "n_with_lots": 8, "period": "Q3 2025" },
+            "previous": { "avgLots": 6.5, "n_with_lots": 6, "period": "Q2 2025" },
+            "delta": 1.1
+          }
+        }
+      },
+      {
+        "id": "gen_top_clients",
+        "title": "Top Auftraggeber",
+        "subtitle": "Meiste Vergaben (3)",
+        "value": "BG-Phoenics GmbH",
+        "delta": 0.0,
+        "valueType": "string",
+        "deltaType": "rel",
+        "provenance": "faktisch",
+        "previewData": [
+            { "label": "Top nach Anzahl", "value": "BG-Phoenics GmbH", "subValue": "3 Ausschreibungen" },
+            { "label": "Top nach Volumen", "value": "Keine Daten", "subValue": "" }
+        ],
+        "interpretation": [
+          "**BG-Phoenics** und **EnBW** führen Q3 mit je 3 Ausschreibungen.",
+          "Neue Player im Quartal: **Planungsamt der Bundeswehr**, **Handwerkskammer Unterfranken** (je 2).",
+          "Markt bleibt fragmentiert – kein einzelner Auftraggeber dominiert."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "topByCount": {
+            "title": "Top 5 nach Anzahl",
+            "items": [
+              { "rank": 1, "name": "BG-Phoenics GmbH", "count": 3, "share_pct": 4.8, "delta_vs_ref": 1 },
+              { "rank": 2, "name": "EnBW Energie Baden-Württemberg AG", "count": 3, "share_pct": 4.8, "delta_vs_ref": 2 },
+              { "rank": 3, "name": "Bundesinstitut für Berufsbildung", "count": 2, "share_pct": 3.2, "delta_vs_ref": 1 },
+              { "rank": 4, "name": "Planungsamt der Bundeswehr", "count": 2, "share_pct": 3.2, "delta_vs_ref": 2 },
+              { "rank": 5, "name": "Handwerkskammer Unterfranken", "count": 2, "share_pct": 3.2, "delta_vs_ref": 2 }
+            ]
+          },
+          "topByVolume": {
+            "title": "Top 5 nach Volumen",
+            "description": "Auftraggeber mit höchstem kumuliertem Auftragsvolumen",
+            "dataQualityNote": "HINWEIS: Volumenangabe nur bei wenigen Vergaben verfügbar. Ranking mit Vorsicht interpretieren.",
+            "items": []
+          },
+          "dynamics": {
+            "title": "Marktdynamik (QoQ-Veränderung)",
+            "winners": {
+                "title": "Top 5 Winner",
+                "items": [
+                    { "name": "EnBW", "delta": 2 },
+                    { "name": "Planungsamt Bw", "delta": 2 },
+                    { "name": "HWK Unterfranken", "delta": 2 }
+                ]
+            },
+            "losers": {
+                "title": "Top 5 Loser",
+                "items": [
+                    { "name": "Bundesnetzagentur", "delta": -2 },
+                    { "name": "KfW", "delta": -2 }
+                ]
+            }
+          },
+          "concentration": {
+            "title": "Marktkonzentration",
+            "top5_share_current": 16.0,
+            "delta_pp": -1.5,
+            "interpretation": "Markt bleibt stark fragmentiert."
+          }
+        }
+      },
+      {
+        "id": "gen_region",
+        "title": "Regionen",
+        "subtitle": "Top: Bund, 30.6%",
+        "value": 30.6,
+        "delta": 9.3,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "interpretation": [
+          "**Bund** stärkt Position deutlich: **30,6%** (Δ +9,3 pp) – 19 von 62 Ausschreibungen.",
+          "**Bayern** mit deutlichem Rückgang: **6,5%** (Δ -8,3 pp) – von 9 auf 4 Ausschreibungen.",
+          "Kleine Bundesländer mit erhöhter Aktivität: **Sachsen-Anhalt**",
+          "**Österreich** erstmals vertreten."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            { "label": "Bund", "value_pct": 30.6, "delta_pp": 9.3, "n_current": 19, "n_ref": 13, "confidence": "mittel" },
+            { "label": "Nordrhein-Westfalen", "value_pct": 16.1, "delta_pp": -5.2, "n_current": 10, "n_ref": 13, "confidence": "mittel" },
+            { "label": "Baden-Württemberg", "value_pct": 8.1, "delta_pp": 1.5, "n_current": 5, "n_ref": 4, "confidence": "niedrig" },
+            { "label": "Bayern", "value_pct": 6.5, "delta_pp": -8.3, "n_current": 4, "n_ref": 9, "confidence": "niedrig" },
+            { "label": "Berlin", "value_pct": 6.5, "delta_pp": -0.1, "n_current": 4, "n_ref": 4, "confidence": "niedrig" },
+            { "label": "Brandenburg", "value_pct": 4.8, "delta_pp": 3.2, "n_current": 3, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Hessen", "value_pct": 4.8, "delta_pp": 3.2, "n_current": 3, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "International", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Niedersachsen", "value_pct": 3.2, "delta_pp": -6.6, "n_current": 2, "n_ref": 6, "confidence": "niedrig" },
+            { "label": "Rheinland-Pfalz", "value_pct": 3.2, "delta_pp": -1.7, "n_current": 2, "n_ref": 3, "confidence": "sehr_niedrig" },
+            { "label": "Sachsen", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Sachsen-Anhalt", "value_pct": 3.2, "delta_pp": 3.2, "n_current": 2, "n_ref": 0, "confidence": "sehr_niedrig", "note": "Neu in Q3" },
+            { "label": "Österreich", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Hamburg", "value_pct": 1.6, "delta_pp": 0.0, "n_current": 1, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Saarland", "value_pct": 1.6, "delta_pp": 0.0, "n_current": 1, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Mecklenburg-Vorpommern", "value_pct": 0.0, "delta_pp": -1.6, "n_current": 0, "n_ref": 1, "confidence": "keine_daten" },
+            { "label": "Schweiz", "value_pct": 0.0, "delta_pp": -1.6, "n_current": 0, "n_ref": 1, "confidence": "keine_daten" },
+            { "label": "Schleswig-Holstein", "value_pct": 0.0, "delta_pp": 0.0, "n_current": 0, "n_ref": 0, "confidence": "keine_daten" },
+            { "label": "Thüringen", "value_pct": 0.0, "delta_pp": 0.0, "n_current": 0, "n_ref": 0, "confidence": "keine_daten" },
+            { "label": "Bremen", "value_pct": 0.0, "delta_pp": 0.0, "n_current": 0, "n_ref": 0, "confidence": "keine_daten" }
+          ],
+          "periodExclusive": {
+            "title": "Periodenspezifische Aktivität",
+            "onlyInCurrent": {
+              "label": "Neu in Q3 2025",
+              "regions": [
+                "Sachsen-Anhalt"
+              ],
+              "interpretation": "Sachsen-Anhalt tritt in Q3 erstmals wieder in Erscheinung."
+            },
+            "onlyInPrevious": {
+              "label": "Nicht mehr aktiv in Q3 2025",
+              "regions": [
+                "Mecklenburg-Vorpommern",
+                "Schweiz"
+              ],
+              "interpretation": "Zwei Regionen mit Aktivität in Q2 zeigen keine Ausschreibungen im aktuellen Quartal."
+            }
+          },
+          "inactiveRegions": {
+            "regions": ["Bremen", "Schleswig-Holstein", "Thüringen"],
+            "interpretation": "Keine Aktivität in beiden Quartalen."
+          },
+          "topMovers": {
+            "winners": [
+              { "label": "Bund", "delta_pp": 9.3, "delta_n": 6 },
+              { "label": "Sachsen-Anhalt", "delta_pp": 3.2, "delta_n": 2 }
+            ],
+            "losers": [
+              { "label": "Bayern", "delta_pp": -8.3, "delta_n": -5 },
+              { "label": "Niedersachsen", "delta_pp": -6.6, "delta_n": -4 }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gen_branche",
+        "title": "Branchen (Top 10)",
+        "subtitle": "Top: Öffentliche Verwaltung, 29,0%",
+        "value": 29.0,
+        "delta": -2.5,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**Gesundheitswesen** festigt Position: 21,0% (Δ **+5,2 pp**) – stärkster Zuwachs im Quartal.",
+          "**Öffentliche Verwaltung** weiterhin führend, aber mit relativem Rückgang (29,0%, Δ -2,5 pp).",
+          "**Energie** verdoppelt sich nahezu (8,1%, Δ +4,8 pp) – von 2 auf 5 Ausschreibungen."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            { "label": "Öffentliche Verwaltung", "value_pct": 29.0, "delta_pp": -2.5, "n_current": 18, "n_ref": 19, "confidence": "mittel" },
+            { "label": "Gesundheitswesen", "value_pct": 21.0, "delta_pp": 5.2, "n_current": 13, "n_ref": 10, "confidence": "mittel" },
+            { "label": "Bildung und Forschung", "value_pct": 11.3, "delta_pp": -4.5, "n_current": 7, "n_ref": 10, "confidence": "niedrig" },
+            { "label": "Energie", "value_pct": 8.1, "delta_pp": 4.8, "n_current": 5, "n_ref": 2, "confidence": "niedrig" },
+            { "label": "Verkehr und Mobilität", "value_pct": 6.5, "delta_pp": 1.6, "n_current": 4, "n_ref": 3, "confidence": "niedrig" },
+            { "label": "Umwelt und Nachhaltigkeit", "value_pct": 4.8, "delta_pp": 3.2, "n_current": 3, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Versicherungen", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Wirtschaftsförderung", "value_pct": 3.2, "delta_pp": 3.2, "n_current": 2, "n_ref": 0, "confidence": "sehr_niedrig" },
+            { "label": "Sozialarbeit", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1, "confidence": "sehr_niedrig" },
+            { "label": "Finanzwesen", "value_pct": 3.2, "delta_pp": 0.0, "n_current": 2, "n_ref": 2, "confidence": "sehr_niedrig" }
+          ]
+        }
+      },
+      {
+        "id": "gen_leistungen",
+        "title": "Angefragte Leistungen",
+        "subtitle": "Top: Software-/Plattformentwicklung, 87,1%",
+        "value": 87.1,
+        "delta": 5.4,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**PoC-Projekte** verdoppeln sich im Quartalsvergleich (**+9,4 pp**) – anhaltende Tendenz zu Pilotphasen.",
+          "**Software-Entwicklung** festigt Dominanz: 87,1% (Δ +5,4 pp) – Kernleistung bei fast 9 von 10 Vergaben.",
+          "**Forschung & Studien** weiter rückläufig (**-5,4 pp**) – Markt verlagert sich konsequent Richtung Umsetzung."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "sectionTitle": "Nachgefragte Leistungscluster",
+          "tooltipHint": "Für Beschreibung der Cluster über Kategorie hovern",
+          "bars": [
+            {
+              "label": "Software- / Plattformentwicklung",
+              "value_pct": 87.1,
+              "delta_pp": 5.4,
+              "n_current": 54,
+              "n_ref": 49,
+              "confidence": "mittel",
+              "tooltip": "Entwicklung von Basissoftware, APIs, Frameworks oder Plattformen, die KI-Anwendungen ermöglichen, integrieren oder orchestrieren (inkl. Konzeption, Design, Entwicklung, Test, Deployment)."
+            },
+            {
+              "label": "Beratung und Unterstützung im Bereich KI / IT",
+              "value_pct": 64.5,
+              "delta_pp": -2.2,
+              "n_current": 40,
+              "n_ref": 40,
+              "confidence": "mittel",
+              "tooltip": "Strategieberatung, Use-Case-Identifikation, Machbarkeitsstudien, Technologieauswahl, Architekturdesign, Projektmanagement für KI, Change Management, Ethik-Beratung."
+            },
+            {
+              "label": "Betrieb und Wartung von KI-Systemen",
+              "value_pct": 46.8,
+              "delta_pp": 5.1,
+              "n_current": 29,
+              "n_ref": 25,
+              "confidence": "mittel",
+              "tooltip": "Monitoring von KI-Modellen, Re-Training, Performance-Optimierung bestehender Lösungen, Incident Management."
+            },
+            {
+              "label": "Training & Enablement",
+              "value_pct": 22.6,
+              "delta_pp": -4.1,
+              "n_current": 14,
+              "n_ref": 16,
+              "confidence": "niedrig",
+              "tooltip": "Schulungen, Workshops, Coachings zu KI-Methoden/-Tools für Fachanwender/Entwickler/Management, Kompetenzaufbau, Erstellung von Schulungsunterlagen."
+            },
+            {
+              "label": "Proof of Concept (PoC) für KI-Anwendungen",
+              "value_pct": 17.7,
+              "delta_pp": 9.4,
+              "n_current": 11,
+              "n_ref": 5,
+              "confidence": "niedrig",
+              "tooltip": "Rapid Prototyping, Erstellung und Validierung von KI-Prototypen zur Risikominimierung und Potenzialabschätzung, Pilotprojekte."
+            },
+            {
+              "label": "Datenmanagement und -aufbereitung für KI",
+              "value_pct": 14.5,
+              "delta_pp": -3.8,
+              "n_current": 9,
+              "n_ref": 11,
+              "confidence": "niedrig",
+              "tooltip": "Datenakquise, -integration, -bereinigung, -transformation, -annotation, Feature Engineering, Data Governance, Aufbau von Data Lakes/Data Warehouses für KI."
+            },
+            {
+              "label": "Forschung & Studien zu KI",
+              "value_pct": 11.3,
+              "delta_pp": -5.4,
+              "n_current": 7,
+              "n_ref": 10,
+              "confidence": "niedrig",
+              "tooltip": "Grundlagenforschung, angewandte Forschung, Erstellung von KI-bezogenen Studien, Marktanalysen, Trendscouting, wissenschaftliche Evaluation von KI-Methoden."
+            },
+            {
+              "label": "Sicherheits- & Compliance-Prüfungen",
+              "value_pct": 9.7,
+              "delta_pp": 1.3,
+              "n_current": 6,
+              "n_ref": 5,
+              "confidence": "sehr_niedrig",
+              "tooltip": "KI-Ethik-Audit, Bias-Analyse/-Mitigation, DSGVO-Konformität für KI, IT-Sicherheitsaudits, Zertifizierungsvorbereitung, Risikomanagement für KI."
+            }
+          ],
+          "topMovers": {
+            "winners": [
+              { "label": "Proof of Concept (PoC) für KI-Anwendungen", "delta_pp": 9.4, "n_ref": 5, "n_current": 11, "confidence": "niedrig" },
+              { "label": "Software- / Plattformentwicklung", "delta_pp": 5.4, "n_ref": 49, "n_current": 54, "confidence": "mittel" },
+              { "label": "Betrieb und Wartung von KI-Systemen", "delta_pp": 5.1, "n_ref": 25, "n_current": 29, "confidence": "mittel" }
+            ],
+            "losers": [
+              { "label": "Forschung & Studien zu KI", "delta_pp": -5.4, "n_ref": 10, "n_current": 7, "confidence": "niedrig" },
+              { "label": "Training & Enablement", "delta_pp": -4.1, "n_ref": 16, "n_current": 14, "confidence": "niedrig" },
+              { "label": "Datenmanagement und -aufbereitung für KI", "delta_pp": -3.8, "n_ref": 11, "n_current": 9, "confidence": "niedrig" }
+            ]
+          }
+        }
+      },
+      {
+        "id": "gen_references",
+        "title": "Geforderte Referenzen",
+        "subtitle": "Häufigste Anforderung: Keine spezifischen Referenzen",
+        "value": 51.6,
+        "delta": 0.6,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**Keine spezifischen Referenzen**: 51,6% (32), stabil (Δ +0,6 pp).",
+          "**Technische/IT-Projekte**: 29,0% (18), leichter Zuwachs (Δ +2,3 pp).",
+          "**KI-Projektreferenzen**: 3,2% (2), deutlicher Rückgang (Δ **-8,4 pp**)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            { "label": "Keine spezifischen Referenzen gefordert", "value_pct": 51.6, "delta_pp": 0.6, "n_current": 32, "n_ref": 31 },
+            { "label": "Technische und IT-Projekte", "value_pct": 29.0, "delta_pp": 2.3, "n_current": 18, "n_ref": 16 },
+            { "label": "Multidisziplinäre u. spezialisierte Projekte", "value_pct": 12.9, "delta_pp": 5.0, "n_current": 8, "n_ref": 5 },
+            { "label": "Allgemeine Anforderungen", "value_pct": 3.2, "delta_pp": 1.6, "n_current": 2, "n_ref": 1 },
+            { "label": "Allgemeine KI-Projekte", "value_pct": 3.2, "delta_pp": -8.4, "n_current": 2, "n_ref": 7 }
+          ]
+        }
+      },
+      {
+        "id": "gen_vergabeordnung",
+        "title": "Vergabeordnung",
+        "subtitle": "Top: VgV, 59,7%",
+        "value": 59.7,
+        "delta": 3.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "interpretation": [
+          "**VgV** (überschwellig): 59,7% (37), leichter Zuwachs (Δ +3,9 pp).",
+          "**UVgO** (unterschwellig): 38,7% (24), entsprechender Rückgang (Δ -3,9 pp).",
+          "**SektVO**: 1,6% (1), stabil."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "items": [
+            { "name": "Vergabeverordnung (VgV)", "valueCurrent": 59.7, "valuePrevious": 55.7, "delta": 3.9, "countCurrent": 37, "countPrevious": 34 },
+            { "name": "Unterschwellenvergabeordnung (UVgO)", "valueCurrent": 38.7, "valuePrevious": 42.6, "delta": -3.9, "countCurrent": 24, "countPrevious": 26 },
+            { "name": "Sektorenverordnung (SektVO)", "valueCurrent": 1.6, "valuePrevious": 1.6, "delta": 0.0, "countCurrent": 1, "countPrevious": 1 }
+          ]
+        }
+      }
+    ],
+    "otherInsights": []
+  }
+}

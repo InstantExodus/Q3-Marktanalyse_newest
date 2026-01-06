@@ -1,0 +1,1262 @@
+{
+  "_schema_instructions_": {
+    "description": "Implementation-Tab für Market Intelligence Dashboard. Fokus auf Tech-Stack, KI-Technologie, Infrastruktur und Kompetenzprofile.",
+    "provenance_rule": "ACHTUNG: Alle Karten in diesem Tab basieren primär auf LLM-gestützter Klassifikation und Clustering. Werte sind als Indikatoren/Tendenzen zu verstehen.",
+    "smallSampleWarning_rule": "smallSampleWarning = true wenn min(n_current, n_ref) < 10. Bei true: '*' neben Delta anzeigen.",
+    "delta_hover_rule": "Bei Hover über Delta-Wert: 'n_current vs. n_ref Vergaben' anzeigen."
+  },
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "Q1-Q3 2025",
+    "previousPeriodLabel": "Q1-Q3 2024",
+    "basisCurrent": 159,
+    "basisPrevious": 117,
+    "executiveSummaryPoints": [
+      {
+        "title": "Tech-Stack",
+        "icon": "code",
+        "description": "Explizite Nennungen bei **22,6%**. **Python** dominiert (20 Nennungen), gefolgt von Java."
+      },
+      {
+        "title": "KI-Technologie",
+        "icon": "robot",
+        "description": "In **93,7%** der Fälle klassifiziert. **LLM & GenAI** (+27 pp) wächst am stärksten."
+      },
+      {
+        "title": "Infrastruktur",
+        "icon": "cloud",
+        "description": "**18,2%** mit Infra-Signalen. **Azure** (13) und **Linux On-Prem** (11) führen."
+      },
+      {
+        "title": "Kompetenzprofile",
+        "icon": "users",
+        "description": "**87,4%** mit Profil-Indikatoren. **KI-Projektmanager** ist die Top-Rolle."
+      },
+      {
+        "title": "Sektor-Trend: Betrieb",
+        "icon": "graph",
+        "description": "**Baden-Württemberg** entwickelt sich signifikant stärker als der Durchschnitt (**+48 pp vs. Ø**)."
+      },
+      {
+        "title": "Sektor-Trend: Software",
+        "icon": "graph",
+        "description": "**Sachsen** zeigt die stärkste positive Abweichung im Bereich Software-Entwicklung (**+33 pp vs. Ø**)."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "impl_tech_stack",
+        "title": "Tech-Stack & Tools",
+        "subtitle": "22,6% Quote (Explizite Nennungen)",
+        "value": 22.6,
+        "delta": 10.7,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Tools_Programmiersprachen_KAT_*",
+          "Tools_Datenbanken_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Tool-Nennung / Gesamtvergaben. Top-Items = Count pro Tool-Wert.",
+        "_rendering_instructions": {
+          "layout": "Kategorien als expandierbare Sektionen mit horizontalen Balken für Top-Items",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "**Programmiersprachen**: In **22,6%** der Vergaben werden Sprachen explizit gefordert. Hier dominiert **Python** (20 Nennungen) klar vor JavaScript.",
+          "**Datenbanken**: Die Werte basieren auf Inferenz (Kontext-Ableitung). Der Bedarf an **Vector DBs** (12 Zuordnungen) korreliert stark mit RAG-Anforderungen.",
+          "Wichtig: Während Sprachen meist hart gefordert werden, ergibt sich der Datenbank-Stack oft implizit aus der Lösungsarchitektur."
+        ],
+        "calculationNote": "Unterscheidung beachten: Programmiersprachen basieren auf expliziten Nennungen. Datenbanken sind häufig aus dem Kontext abgeleitet (Inferenz).",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "note": "Methodik-Hinweis: Die Kategorie 'Programmiersprachen' basiert auf strikten, expliziten Nennungen im Text. Die Kategorie 'Datenbanken' hingegen beruht überwiegend auf Inferenz (Ableitung aus dem Kontext, z.B. impliziert eine 'Semantische Suche' den Bedarf einer Vektor-Datenbank).",
+          "categories": [
+            {
+              "category": "Programmiersprachen (Explizit)",
+              "quote_current": 22.6,
+              "quote_ref": 12.0,
+              "delta_pp": 10.7,
+              "n_current": 36,
+              "n_ref": 14,
+              "smallSampleWarning": false,
+              "top_items": [
+                {
+                  "name": "Python",
+                  "count_current": 20,
+                  "count_ref": 6
+                },
+                {
+                  "name": "JavaScript",
+                  "count_current": 10,
+                  "count_ref": 7
+                },
+                {
+                  "name": "Java",
+                  "count_current": 9,
+                  "count_ref": 4
+                },
+                {
+                  "name": "C#",
+                  "count_current": 5,
+                  "count_ref": 0
+                },
+                {
+                  "name": "TypeScript",
+                  "count_current": 4,
+                  "count_ref": 0
+                }
+              ]
+            },
+            {
+              "category": "Datenbanken (Inferenz)",
+              "quote_current": 15.1,
+              "quote_ref": 4.3,
+              "delta_pp": 10.8,
+              "n_current": 24,
+              "n_ref": 5,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Vector DB",
+                  "count_current": 12,
+                  "count_ref": 1
+                },
+                {
+                  "name": "MS SQL Server",
+                  "count_current": 7,
+                  "count_ref": 1
+                },
+                {
+                  "name": "PostgreSQL",
+                  "count_current": 6,
+                  "count_ref": 0
+                },
+                {
+                  "name": "Oracle",
+                  "count_current": 2,
+                  "count_ref": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_ai_tech",
+        "title": "KI-Technologie (Klassifikation)",
+        "subtitle": "93,7% Inferenz-Abdeckung (Cluster)",
+        "value": 93.7,
+        "delta": 22.8,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Tools_KI_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit KI-Tech-Nennung / Gesamtvergaben. Technologie-Anteil = Count / n_with_ki.",
+        "_rendering_instructions": {
+          "layout": "Horizontales Balkendiagramm für KI-Technologien",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Zuordnungen'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Bei **93,7%** der Vergaben ließen sich KI-Technologien aus dem Kontext ableiten (149/159 Fälle).",
+          "Die Klassifikation deutet darauf hin, dass **Traditional ML** (104 Zuordnungen) weiterhin die technologische Basis bildet.",
+          "Das Cluster **LLM & Generative AI** zeigt die stärkste Dynamik (+27,1 pp), was auf eine Verschiebung der Projektinhalte hindeutet.",
+          "**RAG** wurde in 23 Fällen als notwendige Architekturkomponente identifiziert."
+        ],
+        "calculationNote": "Anteil Vergaben mit klassifizierter KI-Technologie. Es handelt sich um Clusternzuweisungen basierend auf Projektbeschreibungen, nicht zwingend um explizite Nennungen.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": {
+            "detail": "149/159 Vergaben mit KI-Tech-Indikator (93,7%)"
+          },
+          "note": "Methodik: Klassifikation & Inferenz. Basierend auf dem Ausschreibungstext wurde ermittelt, welche KI-Technologie voraussichtlich zum Einsatz kommt (z.B. impliziert 'Chatbot' oft 'NLP' oder 'LLM'). Dies sind Interpretationen der Anforderungen, keine harten Spezifikationen.",
+          "bars": [
+            {
+              "label": "Traditional ML",
+              "value_pct": 65.4,
+              "delta_pp": 17.5,
+              "n_current": 104,
+              "n_ref": 56,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "NLP",
+              "value_pct": 49.1,
+              "delta_pp": 15.8,
+              "n_current": 78,
+              "n_ref": 39,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "LLM & Generative AI",
+              "value_pct": 43.4,
+              "delta_pp": 27.2,
+              "n_current": 69,
+              "n_ref": 19,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "RAG",
+              "value_pct": 14.5,
+              "delta_pp": 12.8,
+              "n_current": 23,
+              "n_ref": 2,
+              "smallSampleWarning": true
+            },
+            {
+              "label": "Computer Vision",
+              "value_pct": 13.8,
+              "delta_pp": 10.4,
+              "n_current": 22,
+              "n_ref": 4,
+              "smallSampleWarning": true
+            },
+            {
+              "label": "AutoML & MLOps",
+              "value_pct": 10.1,
+              "delta_pp": 4.1,
+              "n_current": 16,
+              "n_ref": 7,
+              "smallSampleWarning": true
+            }
+          ],
+          "topMovers": {
+            "winners": [
+              {
+                "label": "LLM & Generative AI",
+                "delta_pp": 27.2,
+                "n_ref": 19,
+                "n_current": 69,
+                "interpretation": "Starkes Signal für die zunehmende Relevanz generativer Modelle."
+              },
+              {
+                "label": "Traditional ML",
+                "delta_pp": 17.5,
+                "n_ref": 56,
+                "n_current": 104,
+                "interpretation": "Bleibt die am häufigsten identifizierte Basistechnologie."
+              },
+              {
+                "label": "NLP",
+                "delta_pp": 15.8,
+                "n_ref": 39,
+                "n_current": 78,
+                "interpretation": "Sprachverarbeitung ist in fast der Hälfte der Fälle relevant."
+              }
+            ],
+            "losers": []
+          }
+        }
+      },
+      {
+        "id": "impl_hosting",
+        "title": "Infrastruktur (Tendenzen)",
+        "subtitle": "18,2% identifizierte Signale (Inferenz)",
+        "value": 18.2,
+        "delta": 7.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Tools_Hosting_KAT_*"
+        ],
+        "_rendering_instructions": {
+          "layout": "Cluster-basierte Darstellung (Hyperscaler vs. Private/Sovereign)",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Zuordnungen'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "In **18,2%** der Vergaben ließen sich Hinweise auf die gewünschte Infrastruktur finden.",
+          "Die Signale für **Hyperscaler** (20) und **Sovereign/On-Prem** (16) halten sich in etwa die Waage.",
+          "**Azure** wurde als häufigste Umgebung identifiziert (13), gefolgt von **Linux On-Prem** (11) Lösungen.",
+          "Container-Technologien (Docker, Kubernetes) werden zunehmend als Deployment-Ziel impliziert."
+        ],
+        "calculationNote": "Anteil Vergaben mit identifizierten Hosting-Merkmalen. Cluster-Zuordnung basiert auf Schlüsselwörtern und Kontext-Analyse, nicht zwingend auf harten Vorgaben.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "clusters": [
+            {
+              "cluster": "Hyperscaler (Indikativ)",
+              "quote_current": 12.6,
+              "quote_ref": 5.1,
+              "delta_pp": 7.5,
+              "n_current": 20,
+              "n_ref": 6,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Azure",
+                  "count_current": 13,
+                  "count_ref": 4
+                },
+                {
+                  "name": "AWS",
+                  "count_current": 4,
+                  "count_ref": 0
+                },
+                {
+                  "name": "Google Cloud",
+                  "count_current": 3,
+                  "count_ref": 0
+                }
+              ]
+            },
+            {
+              "cluster": "Private / Sovereign (Indikativ)",
+              "quote_current": 10.1,
+              "quote_ref": 6.0,
+              "delta_pp": 4.1,
+              "n_current": 16,
+              "n_ref": 7,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Linux On-Prem",
+                  "count_current": 11,
+                  "count_ref": 5
+                },
+                {
+                  "name": "OpenShift",
+                  "count_current": 5,
+                  "count_ref": 0
+                }
+              ]
+            },
+            {
+              "cluster": "Container-Technologie (Indikativ)",
+              "quote_current": 8.8,
+              "quote_ref": 4.3,
+              "delta_pp": 4.5,
+              "n_current": 14,
+              "n_ref": 5,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Kubernetes",
+                  "count_current": 8,
+                  "count_ref": 2
+                },
+                {
+                  "name": "Docker",
+                  "count_current": 6,
+                  "count_ref": 3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_kompetenzprofile",
+        "title": "Kompetenzbedarf (Indikativ)",
+        "subtitle": "87,4% abgeleiteter Bedarf (Cluster)",
+        "value": 87.4,
+        "delta": 16.5,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Mitarbeiter_Profile_KAT_*"
+        ],
+        "_rendering_instructions": {
+          "layout": "Cluster-basierte Darstellung mit Top-Rollen pro Cluster",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Die Aufgabenbeschreibungen lassen in **87,4%** der Fälle auf spezifische Kompetenzprofile schließen.",
+          "Das Cluster **KI-Projektmanager** wurde am häufigsten identifiziert (93 Zuordnungen, 67% der relevanten Vergaben).",
+          "Die Anforderungen im Bereich **Entwicklung & Architektur** nehmen deutlich zu, was auf komplexere Umsetzungsprojekte hindeutet.",
+          "**MLOps Engineer** taucht als neues Profil-Cluster auf (Operationalisierung)."
+        ],
+        "calculationNote": "Anteil Vergaben mit identifizierten Profil-Anforderungen. Die Profile sind Cluster, die aus den beschriebenen Aufgaben abgeleitet wurden (keine expliziten Stellentitel).",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": {
+            "detail": "139/159 Vergaben mit Profil-Indikatoren (87,4%)"
+          },
+          "clusters": [
+            {
+              "cluster": "KI-Kernkompetenz",
+              "description": "Data Scientist, ML Engineer, AI Consultant, NLP-Specialist",
+              "quote_current": 76.1,
+              "quote_ref": 54.7,
+              "delta_pp": 21.4,
+              "n_current": 121,
+              "n_ref": 64,
+              "smallSampleWarning": false,
+              "top_roles": [
+                {
+                  "role": "AI Consultant",
+                  "count_current": 74,
+                  "count_ref": 41
+                },
+                {
+                  "role": "ML / Data Engineer",
+                  "count_current": 47,
+                  "count_ref": 20
+                },
+                {
+                  "role": "Data Scientist",
+                  "count_current": 37,
+                  "count_ref": 25
+                },
+                {
+                  "role": "NLP-Specialist",
+                  "count_current": 38,
+                  "count_ref": 17
+                }
+              ]
+            },
+            {
+              "cluster": "Entwicklung & Architektur",
+              "description": "Software Developer, KI-Software-Architekt, UX/UI Designer",
+              "quote_current": 69.8,
+              "quote_ref": 53.0,
+              "delta_pp": 16.8,
+              "n_current": 111,
+              "n_ref": 62,
+              "smallSampleWarning": false,
+              "top_roles": [
+                {
+                  "role": "Software Developer",
+                  "count_current": 80,
+                  "count_ref": 43
+                },
+                {
+                  "role": "KI-Software-Architekt",
+                  "count_current": 46,
+                  "count_ref": 15
+                },
+                {
+                  "role": "UX/UI Designer",
+                  "count_current": 36,
+                  "count_ref": 17
+                }
+              ]
+            },
+            {
+              "cluster": "Projektsteuerung & Business",
+              "description": "KI-Projektmanager, Business Analyst",
+              "quote_current": 66.0,
+              "quote_ref": 41.9,
+              "delta_pp": 24.1,
+              "n_current": 105,
+              "n_ref": 49,
+              "smallSampleWarning": false,
+              "top_roles": [
+                {
+                  "role": "KI-Projektmanager",
+                  "count_current": 93,
+                  "count_ref": 33
+                },
+                {
+                  "role": "Business Analyst",
+                  "count_current": 51,
+                  "count_ref": 32
+                }
+              ]
+            },
+            {
+              "cluster": "Operations & Qualität",
+              "description": "MLOps Engineer, QA/Test Engineer, Compliance-Experte",
+              "quote_current": 35.8,
+              "quote_ref": 25.6,
+              "delta_pp": 10.2,
+              "n_current": 57,
+              "n_ref": 30,
+              "smallSampleWarning": false,
+              "top_roles": [
+                {
+                  "role": "Compliance-Experte",
+                  "count_current": 24,
+                  "count_ref": 12
+                },
+                {
+                  "role": "QA/Test Engineer",
+                  "count_current": 18,
+                  "count_ref": 19
+                },
+                {
+                  "role": "MLOps Engineer",
+                  "count_current": 15,
+                  "count_ref": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_betrieb_benchmark",
+        "title": "Betrieb & Wartung – Sektorale Entwicklung",
+        "subtitle": "Top: Baden-Württemberg (+48 pp vs. Ø)",
+        "value": 41.5,
+        "delta": 19.3,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Leistungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen. Nur Segmente mit n≥5/3 gezeigt.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Gesamtanteil **Betrieb & Wartung** liegt bei **41.5%** (+19.3 pp).",
+          "**Benchmark-Methodik**: Segment-Delta wird mit Ø aller Segmente verglichen (Branchen-Ø: +6.1 pp, Regionen-Ø: +18.4 pp).",
+          "**Überdurchschnittlich**: Baden-Württemberg (+48 pp vs. Ø), Informationstechnologie (+37 pp vs. Ø), Sachsen (+32 pp vs. Ø).",
+          "**Unterdurchschnittlich**: Finanzwesen (-36 pp vs. Ø), Brandenburg (-32 pp vs. Ø), International (-21 pp vs. Ø)."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. Segmente mit n<3 in beiden Perioden ausgeschlossen. Basis: Q1-Q3 2025 vs. Q1-Q3 2024.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": 6.1,
+            "regionen": 18.4
+          },
+          "total": {
+            "quote_current": 41.5,
+            "quote_ref": 22.2,
+            "delta_pp": 19.3,
+            "n_current": 66,
+            "n_ref": 26
+          },
+          "items": [
+            {
+              "title": "Region – Baden-Württemberg",
+              "type": "winner",
+              "quote_current": 66.7,
+              "delta_pp": 66.7,
+              "delta_vs_benchmark_pp": 48.2,
+              "benchmark_pp": 18.4,
+              "n_current": 9,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Informationstechnologie",
+              "type": "winner",
+              "quote_current": 60.0,
+              "delta_pp": 43.3,
+              "delta_vs_benchmark_pp": 37.2,
+              "benchmark_pp": 6.1,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Sachsen",
+              "type": "winner",
+              "quote_current": 50.0,
+              "delta_pp": 50.0,
+              "delta_vs_benchmark_pp": 31.6,
+              "benchmark_pp": 18.4,
+              "n_current": 4,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Finanzwesen",
+              "type": "loser",
+              "quote_current": 20.0,
+              "delta_pp": -30.0,
+              "delta_vs_benchmark_pp": -36.1,
+              "benchmark_pp": 6.1,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Brandenburg",
+              "type": "loser",
+              "quote_current": 20.0,
+              "delta_pp": -13.3,
+              "delta_vs_benchmark_pp": -31.8,
+              "benchmark_pp": 18.4,
+              "n_current": 5,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – International",
+              "type": "loser",
+              "quote_current": 33.3,
+              "delta_pp": -3.0,
+              "delta_vs_benchmark_pp": -21.5,
+              "benchmark_pp": 18.4,
+              "n_current": 6,
+              "n_ref": 11,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_software_benchmark",
+        "title": "Software-Entwicklung – Sektorale Entwicklung",
+        "subtitle": "Top: Sachsen (+33 pp vs. Ø)",
+        "value": 71.1,
+        "delta": 13.8,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Leistungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen. Nur Segmente mit n≥5/3 gezeigt.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Gesamtanteil **Software-Entwicklung** liegt bei **71.1%** (+13.8 pp).",
+          "**Benchmark-Methodik**: Segment-Delta wird mit Ø aller Segmente verglichen (Branchen-Ø: -5.5 pp, Regionen-Ø: +0.4 pp).",
+          "**Überdurchschnittlich**: Sachsen (+33 pp vs. Ø), Umwelt und Nachhaltigkeit (+32 pp vs. Ø), Bund (+29 pp vs. Ø).",
+          "**Unterdurchschnittlich**: Finanzwesen (-21 pp vs. Ø), Niedersachsen (-12 pp vs. Ø), International (-6 pp vs. Ø)."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. Segmente mit n<3 in beiden Perioden ausgeschlossen. Basis: Q1-Q3 2025 vs. Q1-Q3 2024.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": -5.5,
+            "regionen": 0.4
+          },
+          "total": {
+            "quote_current": 71.1,
+            "quote_ref": 57.3,
+            "delta_pp": 13.8,
+            "n_current": 113,
+            "n_ref": 67
+          },
+          "items": [
+            {
+              "title": "Region – Sachsen",
+              "type": "winner",
+              "quote_current": 100.0,
+              "delta_pp": 33.3,
+              "delta_vs_benchmark_pp": 32.9,
+              "benchmark_pp": 0.4,
+              "n_current": 4,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Umwelt und Nachhaltigkeit",
+              "type": "winner",
+              "quote_current": 66.7,
+              "delta_pp": 26.7,
+              "delta_vs_benchmark_pp": 32.2,
+              "benchmark_pp": -5.5,
+              "n_current": 6,
+              "n_ref": 5,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Bund",
+              "type": "winner",
+              "quote_current": 72.1,
+              "delta_pp": 29.2,
+              "delta_vs_benchmark_pp": 28.8,
+              "benchmark_pp": 0.4,
+              "n_current": 43,
+              "n_ref": 35,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Branche – Finanzwesen",
+              "type": "loser",
+              "quote_current": 40.0,
+              "delta_pp": -26.7,
+              "delta_vs_benchmark_pp": -21.2,
+              "benchmark_pp": -5.5,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Niedersachsen",
+              "type": "loser",
+              "quote_current": 77.8,
+              "delta_pp": -11.1,
+              "delta_vs_benchmark_pp": -11.5,
+              "benchmark_pp": 0.4,
+              "n_current": 9,
+              "n_ref": 9,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – International",
+              "type": "loser",
+              "quote_current": 66.7,
+              "delta_pp": -6.1,
+              "delta_vs_benchmark_pp": -6.5,
+              "benchmark_pp": 0.4,
+              "n_current": 6,
+              "n_ref": 11,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "currentPeriodLabel": "Q3 2025",
+    "previousPeriodLabel": "Q2 2025",
+    "basisCurrent": 62,
+    "basisPrevious": 61,
+    "executiveSummaryPoints": [
+      {
+        "title": "Tech-Stack",
+        "icon": "code",
+        "description": "Quote steigt auf **27,4%**. **Python** baut Dominanz auf 65% der Nennungen aus."
+      },
+      {
+        "title": "KI-Technologie",
+        "icon": "robot",
+        "description": "**100%** Abdeckung in Q3. **LLM** und **NLP** liegen gleichauf (je 56,5%)."
+      },
+      {
+        "title": "Infrastruktur",
+        "icon": "cloud",
+        "description": "Anstieg auf **22,6%**. **Azure** und **Linux On-Prem** liegen gleichauf."
+      },
+      {
+        "title": "Kompetenzprofile",
+        "icon": "users",
+        "description": "Quote bei **90,3%**. **KI-Projektmanager** in 66% der Vergaben gefordert."
+      },
+      {
+        "title": "Sektor-Trend: Betrieb",
+        "icon": "graph",
+        "description": "**Nordrhein-Westfalen** wächst in Q3 deutlich stärker als der Markt (**+45 pp vs. Ø**)."
+      },
+      {
+        "title": "Sektor-Trend: Software",
+        "icon": "graph",
+        "description": "**Nordrhein-Westfalen** liegt auch bei Software-Entwicklung über dem Trend (**+30 pp vs. Ø**)."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "impl_tech_stack",
+        "title": "Tech-Stack & Tools",
+        "subtitle": "27,4% Quote (Explizite Nennungen)",
+        "value": 27.4,
+        "delta": 7.7,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_rendering_instructions": {
+          "layout": "Kategorien als expandierbare Sektionen",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Programmiersprachen-Quote steigt auf **27,4%** (17/62 vs. 12/61).",
+          "**Python** führt mit 11 Nennungen (65% der Sprach-Nennungen).",
+          "**Vector DBs** dominieren Q3-Datenbanken (10 von 14 Nennungen)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "note": "Methodik: Die Prozentwerte beziehen sich auf die jeweilige Kategorie. WICHTIG: Während Programmiersprachen auf strikten, expliziten Nennungen basieren, erfolgt die Zuordnung bei Datenbanken überwiegend durch Inferenz (Ableitung aus dem Kontext der Ausschreibung, z.B. Anforderung an Vektorsuche).",
+          "categories": [
+            {
+              "category": "Programmiersprachen",
+              "quote_current": 27.4,
+              "quote_ref": 19.7,
+              "delta_pp": 7.7,
+              "n_current": 17,
+              "n_ref": 12,
+              "smallSampleWarning": false,
+              "top_items": [
+                {
+                  "name": "Python",
+                  "count_current": 11,
+                  "count_ref": 4
+                },
+                {
+                  "name": "Java",
+                  "count_current": 5,
+                  "count_ref": 4
+                },
+                {
+                  "name": "JavaScript",
+                  "count_current": 4,
+                  "count_ref": 5
+                }
+              ]
+            },
+            {
+              "category": "Datenbanken",
+              "quote_current": 22.6,
+              "quote_ref": 13.1,
+              "delta_pp": 9.5,
+              "n_current": 14,
+              "n_ref": 8,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Vector DB",
+                  "count_current": 10,
+                  "count_ref": 2
+                },
+                {
+                  "name": "MS SQL Server",
+                  "count_current": 4,
+                  "count_ref": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_ai_tech",
+        "title": "KI-Technologie (Klassifikation)",
+        "subtitle": "100% Inferenz-Abdeckung in Q3",
+        "value": 100.0,
+        "delta": 8.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**100% KI-Penetration** in Q3 – alle 62 Vergaben mit KI-Tech-Nennung.",
+          "**LLM & GenAI** erreicht Gleichstand mit **NLP** (je 56,5%).",
+          "**RAG** verdoppelt sich auf 22,6% (+9,5 pp) – korreliert mit Vector DB Trend."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "header": {
+            "detail": "62/62 Vergaben mit KI-Tech-Nennung (100%)"
+          },
+          "note": "Methodik: Klassifikation (Inferenz). Basierend auf dem Ausschreibungstext wurde ermittelt, welche KI-Technologie voraussichtlich zum Einsatz kommt. Dies bedeutet nicht zwingend, dass die Technologie explizit benannt wurde (z.B. 'Machine Learning'), sondern dass sie für die beschriebene Aufgabe notwendig ist.",
+          "bars": [
+            {
+              "label": "Traditional ML",
+              "value_pct": 64.5,
+              "delta_pp": 0.6,
+              "n_current": 40,
+              "n_ref": 39,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "NLP",
+              "value_pct": 56.5,
+              "delta_pp": 9.0,
+              "n_current": 35,
+              "n_ref": 29,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "LLM & Generative AI",
+              "value_pct": 56.5,
+              "delta_pp": 20.4,
+              "n_current": 35,
+              "n_ref": 22,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "RAG",
+              "value_pct": 22.6,
+              "delta_pp": 9.5,
+              "n_current": 14,
+              "n_ref": 8,
+              "smallSampleWarning": true
+            },
+            {
+              "label": "Computer Vision",
+              "value_pct": 17.7,
+              "delta_pp": 4.6,
+              "n_current": 11,
+              "n_ref": 8,
+              "smallSampleWarning": true
+            },
+            {
+              "label": "AutoML & MLOps",
+              "value_pct": 17.7,
+              "delta_pp": 12.8,
+              "n_current": 11,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_hosting",
+        "title": "Infrastruktur (Tendenzen)",
+        "subtitle": "22,6% identifizierte Signale (Inferenz)",
+        "value": 22.6,
+        "delta": 6.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Hosting-Quote steigt auf **22,6%** (14/62 vs. 10/61).",
+          "**Azure** und **Linux On-Prem** gleichauf (je 7 Nennungen).",
+          "Hyperscaler vs. Sovereign annähernd ausgeglichen."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "clusters": [
+            {
+              "cluster": "Hyperscaler",
+              "quote_current": 14.5,
+              "delta_pp": 4.7,
+              "n_current": 9,
+              "n_ref": 6,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Azure",
+                  "count_current": 7,
+                  "count_ref": 4
+                },
+                {
+                  "name": "Google Cloud",
+                  "count_current": 1,
+                  "count_ref": 1
+                }
+              ]
+            },
+            {
+              "cluster": "Private / Sovereign",
+              "quote_current": 16.1,
+              "delta_pp": 9.5,
+              "n_current": 10,
+              "n_ref": 4,
+              "smallSampleWarning": true,
+              "top_items": [
+                {
+                  "name": "Linux On-Prem",
+                  "count_current": 7,
+                  "count_ref": 2
+                },
+                {
+                  "name": "OpenShift",
+                  "count_current": 3,
+                  "count_ref": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_kompetenzprofile",
+        "title": "Kompetenzbedarf (Indikativ)",
+        "subtitle": "90,3% abgeleiteter Bedarf (Cluster)",
+        "value": 90.3,
+        "delta": 5.1,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "Profil-Quote erreicht **90,3%** (56/62).",
+          "**KI-Projektmanager** in 66% der Vergaben gefordert (41 Nennungen).",
+          "**MLOps Engineer** verdoppelt sich (12 vs. 6) – Operationalisierung."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "header": {
+            "detail": "56/62 Vergaben mit Profil-Indikatoren (90,3%)"
+          },
+          "clusters": [
+            {
+              "cluster": "KI-Kernkompetenz",
+              "quote_current": 83.9,
+              "delta_pp": 11.7,
+              "n_current": 52,
+              "n_ref": 44,
+              "smallSampleWarning": false,
+              "top_roles": [
+                { "role": "AI Consultant", "count_current": 30, "count_ref": 25 },
+                { "role": "ML / Data Engineer", "count_current": 22, "count_ref": 18 },
+                { "role": "Data Scientist", "count_current": 15, "count_ref": 12 }
+              ]
+            },
+            {
+              "cluster": "Entwicklung & Architektur",
+              "quote_current": 72.6,
+              "delta_pp": 16.8,
+              "n_current": 45,
+              "n_ref": 34,
+              "smallSampleWarning": false,
+              "top_roles": [
+                { "role": "Software Developer", "count_current": 28, "count_ref": 20 },
+                { "role": "KI-Software-Architekt", "count_current": 18, "count_ref": 10 }
+              ]
+            },
+            {
+              "cluster": "Projektsteuerung",
+              "quote_current": 69.4,
+              "delta_pp": 2.1,
+              "n_current": 43,
+              "n_ref": 41,
+              "smallSampleWarning": false,
+              "top_roles": [
+                { "role": "KI-Projektmanager", "count_current": 41, "count_ref": 38 },
+                { "role": "Business Analyst", "count_current": 25, "count_ref": 22 }
+              ]
+            },
+            {
+              "cluster": "Operations & Qualität",
+              "quote_current": 40.3,
+              "delta_pp": 8.5,
+              "n_current": 25,
+              "n_ref": 18,
+              "smallSampleWarning": false,
+              "top_roles": [
+                { "role": "MLOps Engineer", "count_current": 12, "count_ref": 6 },
+                { "role": "Compliance-Experte", "count_current": 11, "count_ref": 10 }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_betrieb_benchmark",
+        "title": "Betrieb & Wartung – Sektorale Entwicklung",
+        "subtitle": "Top: Nordrhein-Westfalen (+45 pp vs. Ø)",
+        "value": 46.8,
+        "delta": 5.8,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Leistungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen. Nur Segmente mit n≥5/3 gezeigt.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Gesamtanteil **Betrieb & Wartung** liegt bei **46.8%** (+5.8 pp).",
+          "**Benchmark-Methodik**: Segment-Delta wird mit Ø aller Segmente verglichen (Branchen-Ø: +6.8 pp, Regionen-Ø: -10.6 pp).",
+          "**Überdurchschnittlich**: Nordrhein-Westfalen (+45 pp vs. Ø), Bayern (+30 pp vs. Ø), Bund (+27 pp vs. Ø).",
+          "**Unterdurchschnittlich**: Baden-Württemberg (-49 pp vs. Ø), Energie (-33 pp vs. Ø), Gesundheitswesen (-18 pp vs. Ø)."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. Segmente mit n<3 in beiden Perioden ausgeschlossen. Basis: Q3 2025 vs. Q2 2025.",
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": 6.8,
+            "regionen": -10.6
+          },
+          "total": {
+            "quote_current": 46.8,
+            "quote_ref": 41.0,
+            "delta_pp": 5.8,
+            "n_current": 29,
+            "n_ref": 25
+          },
+          "items": [
+            {
+              "title": "Region – Nordrhein-Westfalen",
+              "type": "winner",
+              "quote_current": 50.0,
+              "delta_pp": 34.6,
+              "delta_vs_benchmark_pp": 45.3,
+              "benchmark_pp": -10.6,
+              "n_current": 10,
+              "n_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Region – Bayern",
+              "type": "winner",
+              "quote_current": 75.0,
+              "delta_pp": 19.4,
+              "delta_vs_benchmark_pp": 30.1,
+              "benchmark_pp": -10.6,
+              "n_current": 4,
+              "n_ref": 9,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Bund",
+              "type": "winner",
+              "quote_current": 47.4,
+              "delta_pp": 16.6,
+              "delta_vs_benchmark_pp": 27.2,
+              "benchmark_pp": -10.6,
+              "n_current": 19,
+              "n_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Region – Baden-Württemberg",
+              "type": "loser",
+              "quote_current": 40.0,
+              "delta_pp": -60.0,
+              "delta_vs_benchmark_pp": -49.4,
+              "benchmark_pp": -10.6,
+              "n_current": 5,
+              "n_ref": 4,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Energie",
+              "type": "loser",
+              "quote_current": 40.0,
+              "delta_pp": -26.7,
+              "delta_vs_benchmark_pp": -33.5,
+              "benchmark_pp": 6.8,
+              "n_current": 5,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Gesundheitswesen",
+              "type": "loser",
+              "quote_current": 38.5,
+              "delta_pp": -11.5,
+              "delta_vs_benchmark_pp": -18.4,
+              "benchmark_pp": 6.8,
+              "n_current": 13,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "impl_software_benchmark",
+        "title": "Software-Entwicklung – Sektorale Entwicklung",
+        "subtitle": "Top: Nordrhein-Westfalen (+30 pp vs. Ø)",
+        "value": 74.2,
+        "delta": 8.6,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Leistungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen. Nur Segmente mit n≥5/3 gezeigt.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Gesamtanteil **Software-Entwicklung** liegt bei **74.2%** (+8.6 pp).",
+          "**Benchmark-Methodik**: Segment-Delta wird mit Ø aller Segmente verglichen (Branchen-Ø: +17.1 pp, Regionen-Ø: -1.2 pp).",
+          "**Überdurchschnittlich**: Nordrhein-Westfalen (+30 pp vs. Ø), Bildung und Forschung (+19 pp vs. Ø), Bund (+8 pp vs. Ø).",
+          "**Unterdurchschnittlich**: Gesundheitswesen (-47 pp vs. Ø), Öffentliche Verwaltung (-24 pp vs. Ø), Energie (-17 pp vs. Ø)."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. Segmente mit n<3 in beiden Perioden ausgeschlossen. Basis: Q3 2025 vs. Q2 2025.",
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": 17.1,
+            "regionen": -1.2
+          },
+          "total": {
+            "quote_current": 74.2,
+            "quote_ref": 65.6,
+            "delta_pp": 8.6,
+            "n_current": 46,
+            "n_ref": 40
+          },
+          "items": [
+            {
+              "title": "Region – Nordrhein-Westfalen",
+              "type": "winner",
+              "quote_current": 90.0,
+              "delta_pp": 28.5,
+              "delta_vs_benchmark_pp": 29.7,
+              "benchmark_pp": -1.2,
+              "n_current": 10,
+              "n_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Branche – Bildung und Forschung",
+              "type": "winner",
+              "quote_current": 85.7,
+              "delta_pp": 35.7,
+              "delta_vs_benchmark_pp": 18.6,
+              "benchmark_pp": 17.1,
+              "n_current": 7,
+              "n_ref": 12,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Bund",
+              "type": "winner",
+              "quote_current": 68.4,
+              "delta_pp": 6.9,
+              "delta_vs_benchmark_pp": 8.1,
+              "benchmark_pp": -1.2,
+              "n_current": 19,
+              "n_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Branche – Gesundheitswesen",
+              "type": "loser",
+              "quote_current": 53.8,
+              "delta_pp": -29.5,
+              "delta_vs_benchmark_pp": -46.6,
+              "benchmark_pp": 17.1,
+              "n_current": 13,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Öffentliche Verwaltung",
+              "type": "loser",
+              "quote_current": 66.7,
+              "delta_pp": -7.2,
+              "delta_vs_benchmark_pp": -24.3,
+              "benchmark_pp": 17.1,
+              "n_current": 18,
+              "n_ref": 23,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Branche – Energie",
+              "type": "loser",
+              "quote_current": 100.0,
+              "delta_pp": 0.0,
+              "delta_vs_benchmark_pp": -17.1,
+              "benchmark_pp": 17.1,
+              "n_current": 5,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

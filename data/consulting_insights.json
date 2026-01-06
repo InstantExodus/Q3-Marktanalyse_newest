@@ -1,0 +1,732 @@
+{
+  "_schema_instructions_": {
+    "description": "Consulting-Tab für Market Intelligence Dashboard. Fokus auf Beratungsleistungen, Consulting-Profile und sektorale Nachfrage-Entwicklung.",
+    "provenance_rule": "Karten mit 'provenance: faktisch' basieren auf explizit geparsten Werten aus Vergabeunterlagen. Karten mit 'provenance: klassifiziert' basieren auf LLM-gestützter Extraktion aus Ausschreibungstexten.",
+    "smallSampleWarning_rule": "smallSampleWarning = true wenn min(n_current, n_ref) < 10. Bei true: dezentes '*' neben Delta anzeigen.",
+    "delta_hover_rule": "Bei Hover über Delta-Wert: 'n_current vs. n_ref Vergaben' anzeigen.",
+    "rendering_note": "Alle interpretation-Texte unterstützen **Markdown-Fett** für Hervorhebungen."
+  },
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "Q1-Q3 2025",
+    "previousPeriodLabel": "Q1-Q3 2024",
+    "basisCurrent": 159,
+    "basisPrevious": 117,
+    "executiveSummaryPoints": [
+      {
+        "title": "Beratungsnachfrage",
+        "icon": "users",
+        "description": "Beratungsleistungen in **67,3%** der Vergaben gefordert (Δ **+9,2 pp**). Absolut: **107** von 159 Vergaben mit Beratungsbedarf."
+      },
+      {
+        "title": "Consulting-Profile",
+        "icon": "briefcase",
+        "description": "**KI-Projektmanager** als Top-Profil mit **58,5%** (Δ **+30,3 pp**). AI Consultant folgt mit 46,5%."
+      },
+      {
+        "title": "Sektorale Dynamik",
+        "icon": "trending-up",
+        "description": "**Niedersachsen** (+42 pp vs. Ø) und **Umwelt/Nachhaltigkeit** (+39 pp vs. Ø) mit überdurchschnittlichem Beratungsbedarf."
+      },
+      {
+        "title": "Vergabepraxis",
+        "icon": "scale",
+        "description": "Beratungsprojekte überwiegend im **Oberschwellenbereich**: VgV-Anteil bei **63,6%**. Median-Preisgewichtung stabil bei **40%**."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "consulting_beratung_quote",
+        "title": "Beratung & Unterstützung",
+        "subtitle": "Anteil am Gesamtmarkt: 67,3%",
+        "value": 67.3,
+        "delta": 9.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Leistung 'Beratung und Unterstützung im Bereich KI / IT' / Gesamtvergaben.",
+        "_rendering_instructions": {
+          "layout": "Hauptmetrik mit Trend-Balken (YTD-Vergleich)",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'",
+          "visualization": "Mini-Bars für Periodenvergleich"
+        },
+        "interpretation": [
+          "**67,3%** aller Vergaben (107/159) beinhalten Beratungs- und Unterstützungsleistungen.",
+          "Gegenüber dem Vorjahr (58,1%, 68/117) ein Zuwachs von **+9,2 pp** – Tendenz steigend.",
+          "Beratung bleibt der **zweitgrößte Leistungscluster** nach Software-/Plattformentwicklung (72%)."
+        ],
+        "calculationNote": "Anteil Vergaben mit Leistungscluster 'Beratung und Unterstützung im Bereich KI / IT'. Mehrfachnennungen pro Vergabe möglich. Klassifiziert per LLM aus Ausschreibungstexten.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "bars": [
+            {
+              "label": "Q1-Q3 2024",
+              "value_pct": 58.1,
+              "n": 68,
+              "n_total": 117
+            },
+            {
+              "label": "Q1-Q3 2025",
+              "value_pct": 67.3,
+              "n": 107,
+              "n_total": 159
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_training_quote",
+        "title": "Training & Enablement",
+        "subtitle": "Anteil am Gesamtmarkt: 23,3%",
+        "value": 23.3,
+        "delta": 0.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Leistung 'Training & Enablement' / Gesamtvergaben.",
+        "_rendering_instructions": {
+          "layout": "Sekundärmetrik mit Trend-Indikator",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'"
+        },
+        "interpretation": [
+          "**23,3%** der Vergaben (37/159) fordern Schulungs- und Enablement-Leistungen.",
+          "Praktisch unverändert zum Vorjahr (23,1%, 27/117) – **stabiler Sockel** im Markt.",
+          "Kombination mit Beratung häufig: Training oft als Add-on zu Consulting-Projekten."
+        ],
+        "calculationNote": "Anteil Vergaben mit Leistungscluster 'Training & Enablement'. Klassifiziert per LLM.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "bars": [
+            {
+              "label": "Q1-Q3 2024",
+              "value_pct": 23.1,
+              "n": 27,
+              "n_total": 117
+            },
+            {
+              "label": "Q1-Q3 2025",
+              "value_pct": 23.3,
+              "n": 37,
+              "n_total": 159
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_profiles",
+        "title": "Consulting-Profile",
+        "subtitle": "Top: KI-Projektmanager, 58,5%",
+        "value": 58.5,
+        "delta": 30.3,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Mitarbeiter_Profile_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Profil-Nennung / Gesamtvergaben. Fokus auf beratungsrelevante Rollen.",
+        "_rendering_instructions": {
+          "layout": "Horizontales Balkendiagramm für Top-Profile",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta",
+          "tooltip_behavior": "Bei Hover über Profil-Label: 'tooltip'-Beschreibung anzeigen"
+        },
+        "interpretation": [
+          "**KI-Projektmanager** verdreifacht sich auf 58,5% (93/159 vs. 33/117) – stärkste Dynamik.",
+          "**AI Consultant** wächst auf 46,5% (+11,5 pp) – strategische Beratung gewinnt an Gewicht.",
+          "**Business Analyst** stabil bei 32,1% (+4,7 pp) – Brücke zwischen Fach und IT.",
+          "**Compliance-Experte** gewinnt an Relevanz: 15,1% (+4,0 pp) – AI Act-Vorbereitung?"
+        ],
+        "calculationNote": "Anteil Vergaben mit Profil-Nennung. Fokus auf beratungsrelevante Rollen. Mehrfachnennungen möglich.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "sectionTitle": "Beratungsrelevante Profile",
+          "bars": [
+            {
+              "label": "KI-Projektmanager",
+              "value_pct": 58.5,
+              "delta_pp": 30.3,
+              "n_current": 93,
+              "n_ref": 33,
+              "smallSampleWarning": false,
+              "tooltip": "Projektsteuerung, Stakeholder-Management, KI-Strategie"
+            },
+            {
+              "label": "AI Consultant",
+              "value_pct": 46.5,
+              "delta_pp": 11.5,
+              "n_current": 74,
+              "n_ref": 41,
+              "smallSampleWarning": false,
+              "tooltip": "Strategieberatung, Use-Case-Identifikation, Technologieauswahl"
+            },
+            {
+              "label": "Business Analyst",
+              "value_pct": 32.1,
+              "delta_pp": 4.7,
+              "n_current": 51,
+              "n_ref": 32,
+              "smallSampleWarning": false,
+              "tooltip": "Anforderungsanalyse, Prozessoptimierung, Fachseite-IT-Brücke"
+            },
+            {
+              "label": "Data Scientist",
+              "value_pct": 23.3,
+              "delta_pp": 1.9,
+              "n_current": 37,
+              "n_ref": 25,
+              "smallSampleWarning": false,
+              "tooltip": "Datenanalyse, Modellentwicklung, Insights-Generierung"
+            },
+            {
+              "label": "Compliance-Experte",
+              "value_pct": 15.1,
+              "delta_pp": 4.0,
+              "n_current": 24,
+              "n_ref": 13,
+              "smallSampleWarning": false,
+              "tooltip": "Regulatorik, AI Act, Ethik-Richtlinien, DSGVO"
+            }
+          ],
+          "topMovers": {
+            "winners": [
+              {
+                "label": "KI-Projektmanager",
+                "delta_pp": 30.3,
+                "interpretation": "Verdreifachung – KI-Projekte brauchen dedizierte Steuerung."
+              },
+              {
+                "label": "AI Consultant",
+                "delta_pp": 11.5,
+                "interpretation": "Strategieberatung gewinnt an Gewicht."
+              }
+            ],
+            "stable": [
+              {
+                "label": "Data Scientist",
+                "delta_pp": 1.9,
+                "interpretation": "Stabile Nachfrage – eher Implementierung als Beratung."
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "consulting_sektoral",
+        "title": "Beratung – Sektorale Entwicklung",
+        "subtitle": "Top: Niedersachsen (+42 pp vs. Ø)",
+        "value": 67.3,
+        "delta": 9.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Beratungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen. Nur Segmente mit n≥5/3 gezeigt.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers (analog zu Implementation-Tab)",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Beratungsanteil liegt bei **67,3%** (Δ +9,2 pp). Benchmark: Branchen-Ø +4,0 pp, Regionen-Ø +13,3 pp.",
+          "**Überdurchschnittlich**: Niedersachsen (+42 pp vs. Ø), Umwelt/Nachhaltigkeit (+39 pp vs. Ø), Sachsen (+37 pp vs. Ø).",
+          "**Unterdurchschnittlich**: Energie (-37 pp vs. Ø), IT-Sektor (-31 pp vs. Ø) – hier dominiert Eigenentwicklung.",
+          "**Hinweis**: Segmente mit kleiner Datenbasis (n<10) sind statistisch unsicher – als Tendenz interpretieren."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. delta_vs_benchmark = Segment-Delta - Benchmark. Nur Segmente mit n≥5 in einer und n≥3 in der anderen Periode gezeigt.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": 4.0,
+            "regionen": 13.3
+          },
+          "total": {
+            "quote_current": 67.3,
+            "quote_ref": 58.1,
+            "delta_pp": 9.2,
+            "n_current": 107,
+            "n_ref": 68
+          },
+          "items": [
+            {
+              "title": "Region – Niedersachsen",
+              "type": "winner",
+              "quote_current": 88.9,
+              "delta_pp": 55.6,
+              "delta_vs_benchmark_pp": 42.2,
+              "benchmark_pp": 13.3,
+              "n_current": 9,
+              "n_ref": 9,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Umwelt und Nachhaltigkeit",
+              "type": "winner",
+              "quote_current": 83.3,
+              "delta_pp": 43.3,
+              "delta_vs_benchmark_pp": 39.3,
+              "benchmark_pp": 4.0,
+              "n_current": 6,
+              "n_ref": 5,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Sachsen",
+              "type": "winner",
+              "quote_current": 100.0,
+              "delta_pp": 50.0,
+              "delta_vs_benchmark_pp": 36.7,
+              "benchmark_pp": 13.3,
+              "n_current": 4,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Energie",
+              "type": "loser",
+              "quote_current": 66.7,
+              "delta_pp": -33.3,
+              "delta_vs_benchmark_pp": -37.3,
+              "benchmark_pp": 4.0,
+              "n_current": 9,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Informationstechnologie",
+              "type": "loser",
+              "quote_current": 40.0,
+              "delta_pp": -26.7,
+              "delta_vs_benchmark_pp": -30.7,
+              "benchmark_pp": 4.0,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Hessen",
+              "type": "loser",
+              "quote_current": 57.1,
+              "delta_pp": -9.5,
+              "delta_vs_benchmark_pp": -22.9,
+              "benchmark_pp": 13.3,
+              "n_current": 7,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_vergabepraxis",
+        "title": "Vergabepraxis – Beratungsprojekte",
+        "subtitle": "63,6% im Oberschwellenbereich (VgV)",
+        "value": 63.6,
+        "delta": 1.8,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_columns": [
+          "Vergabeordnung",
+          "Zuschlagskriterium_Preis_Anteil_PERCENT"
+        ],
+        "_calculation_logic": "Anteil VgV/UVgO für Vergaben mit Beratungsleistung. Median Preisgewichtung separat für Beratungsprojekte.",
+        "_rendering_instructions": {
+          "layout": "Dumbbell-Chart für VgV vs. UVgO, Sekundär: Preisgewichtung",
+          "visualization": "Segmentierte Darstellung nach Vergabeordnung"
+        },
+        "interpretation": [
+          "**63,6%** der Beratungsprojekte werden im Oberschwellenbereich (VgV) vergeben – leicht steigend (+1,8 pp).",
+          "Unterschwellenbereich (UVgO) bei **34,6%** – primär kleinere Beratungsaufträge.",
+          "Die Preisgewichtung in Beratungsprojekten liegt stabil bei **40%** (Median) – identisch zum Gesamtmarkt.",
+          "Qualität bleibt mit **60%** das dominierende Entscheidungskriterium."
+        ],
+        "calculationNote": "VgV/UVgO-Anteile berechnet für Vergaben mit Leistung 'Beratung und Unterstützung'. Preisgewichtung = Median der Zuschlagskriterien-Angabe.",
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "vergabeordnung": {
+            "current": [
+              {
+                "label": "VgV (Oberschwelle)",
+                "value_pct": 63.6,
+                "n": 68
+              },
+              {
+                "label": "UVgO (Unterschwelle)",
+                "value_pct": 34.6,
+                "n": 37
+              }
+            ],
+            "ref": [
+              {
+                "label": "VgV (Oberschwelle)",
+                "value_pct": 61.8,
+                "n": 42
+              },
+              {
+                "label": "UVgO (Unterschwelle)",
+                "value_pct": 33.8,
+                "n": 23
+              }
+            ]
+          },
+          "preisgewichtung": {
+            "beratung": {
+              "median_current": 40.0,
+              "median_ref": 40.0,
+              "delta_pp": 0.0
+            },
+            "gesamt": {
+              "median_current": 40.0,
+              "median_ref": 40.0,
+              "delta_pp": 0.0
+            },
+            "note": "Keine Abweichung zwischen Beratungsprojekten und Gesamtmarkt"
+          }
+        }
+      }
+    ]
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "currentPeriodLabel": "Q3 2025",
+    "previousPeriodLabel": "Q2 2025",
+    "basisCurrent": 62,
+    "basisPrevious": 61,
+    "executiveSummaryPoints": [
+      {
+        "title": "Beratungsnachfrage",
+        "icon": "users",
+        "description": "Beratungsanteil stabil bei **64,5%** (Δ **-1,1 pp**). Keine signifikante Quartalsveränderung."
+      },
+      {
+        "title": "Profil-Dynamik",
+        "icon": "trending-up",
+        "description": "**AI Consultant** mit stärkstem QoQ-Zuwachs: +13,9 pp auf 51,6%."
+      },
+      {
+        "title": "Sektorale Dynamik",
+        "icon": "map",
+        "description": "**Energie** und **Baden-Württemberg** mit überdurchschnittlichem Beratungsbedarf in Q3."
+      },
+      {
+        "title": "Vergabepraxis",
+        "icon": "scale",
+        "description": "VgV-Anteil steigt auf **67,5%** (+10,0 pp) – größere Beratungsaufträge dominieren Q3."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "consulting_beratung_quote",
+        "title": "Beratung & Unterstützung",
+        "subtitle": "Quartalsanteil: 64,5%",
+        "value": 64.5,
+        "delta": -1.1,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Leistung 'Beratung und Unterstützung im Bereich KI / IT' / Gesamtvergaben.",
+        "_rendering_instructions": {
+          "layout": "Hauptmetrik mit Trend-Balken",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'"
+        },
+        "interpretation": [
+          "**64,5%** der Q3-Vergaben (40/62) mit Beratungsleistung – leicht unter Q2 (65,6%).",
+          "Die Quartalsvariation ist gering und im Rahmen normaler Schwankungen."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            {
+              "label": "Q2 2025",
+              "value_pct": 65.6,
+              "n": 40,
+              "n_total": 61
+            },
+            {
+              "label": "Q3 2025",
+              "value_pct": 64.5,
+              "n": 40,
+              "n_total": 62
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_training_quote",
+        "title": "Training & Enablement",
+        "subtitle": "Quartalsanteil: 22,6%",
+        "value": 22.6,
+        "delta": -3.6,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*"
+        ],
+        "_calculation_logic": "Quote = Unique IDs mit Leistung 'Training & Enablement' / Gesamtvergaben.",
+        "_rendering_instructions": {
+          "layout": "Sekundärmetrik mit Trend-Indikator",
+          "delta_hover": "Bei Hover über Delta: 'n_current vs. n_ref Vergaben'"
+        },
+        "interpretation": [
+          "**22,6%** der Q3-Vergaben (14/62) fordern Training – leichter Rückgang vs. Q2 (26,2%).",
+          "Schwankung innerhalb normaler Bandbreite."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            {
+              "label": "Q2 2025",
+              "value_pct": 26.2,
+              "n": 16,
+              "n_total": 61
+            },
+            {
+              "label": "Q3 2025",
+              "value_pct": 22.6,
+              "n": 14,
+              "n_total": 62
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_profiles",
+        "title": "Consulting-Profile (QoQ)",
+        "subtitle": "Top: KI-Projektmanager, 66,1%",
+        "value": 66.1,
+        "delta": 12.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "interpretation": [
+          "**KI-Projektmanager** erreicht 66,1% (41/62) – Zuwachs von +12,0 pp vs. Q2.",
+          "**AI Consultant** mit stärkstem Sprung: +13,9 pp auf 51,6% (32/62).",
+          "**Business Analyst** rückläufig: -10,3 pp auf 27,4% – möglicherweise projektspezifisch."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "bars": [
+            {
+              "label": "KI-Projektmanager",
+              "value_pct": 66.1,
+              "delta_pp": 12.0,
+              "n_current": 41,
+              "n_ref": 33,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "AI Consultant",
+              "value_pct": 51.6,
+              "delta_pp": 13.9,
+              "n_current": 32,
+              "n_ref": 23,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "Business Analyst",
+              "value_pct": 27.4,
+              "delta_pp": -10.3,
+              "n_current": 17,
+              "n_ref": 23,
+              "smallSampleWarning": false
+            },
+            {
+              "label": "Compliance-Experte",
+              "value_pct": 17.7,
+              "delta_pp": -0.3,
+              "n_current": 11,
+              "n_ref": 11,
+              "smallSampleWarning": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_sektoral",
+        "title": "Beratung – Sektorale Entwicklung",
+        "subtitle": "Top: Energie (+73 pp vs. Ø)",
+        "value": 64.5,
+        "delta": -1.1,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Liefergegenstand_KAT_*",
+          "Branche_Auftraggeber_KAT",
+          "Endkunden-Region"
+        ],
+        "_calculation_logic": "Cross-Analyse: Beratungs-Delta pro Branche/Region berechnet, mit Dimensions-Benchmark verglichen.",
+        "_rendering_instructions": {
+          "layout": "Benchmark-Vergleich mit Winners/Losers",
+          "visualization": "Abweichung vs. Benchmark als Balken (positiv = grün, negativ = rot)",
+          "delta_hover": "Bei Hover: 'Segment-Δ vs. Durchschnitt aller Segmente'",
+          "small_sample_indicator": "Bei smallSampleWarning=true: '*' neben Delta"
+        },
+        "interpretation": [
+          "Der Beratungsanteil liegt bei **64,5%** (Δ -1,1 pp). Benchmark: Branchen-Ø -6,4 pp, Regionen-Ø -2,3 pp.",
+          "**Überdurchschnittlich**: Energie (+73 pp vs. Ø), Baden-Württemberg (+52 pp vs. Ø), Gesundheitswesen (+33 pp vs. Ø).",
+          "**Unterdurchschnittlich**: NRW (-25 pp vs. Ø), Öffentliche Verwaltung (-18 pp vs. Ø).",
+          "**Hinweis**: Quartalsbasis mit kleineren n-Zahlen – Tendenzen, keine belastbaren Trends."
+        ],
+        "calculationNote": "Benchmark = Ø Delta aller Segmente der Dimension. Nur Segmente mit n≥3 in beiden Quartalen gezeigt.",
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "method": "Benchmark = Ø Delta aller Segmente. delta_vs_benchmark = Segment-Delta - Benchmark.",
+          "benchmarks": {
+            "branchen": -6.4,
+            "regionen": -2.3
+          },
+          "total": {
+            "quote_current": 64.5,
+            "quote_ref": 65.6,
+            "delta_pp": -1.1,
+            "n_current": 40,
+            "n_ref": 40
+          },
+          "items": [
+            {
+              "title": "Branche – Energie",
+              "type": "winner",
+              "quote_current": 100.0,
+              "delta_pp": 66.7,
+              "delta_vs_benchmark_pp": 73.0,
+              "benchmark_pp": -6.4,
+              "n_current": 5,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Baden-Württemberg",
+              "type": "winner",
+              "quote_current": 100.0,
+              "delta_pp": 50.0,
+              "delta_vs_benchmark_pp": 52.3,
+              "benchmark_pp": -2.3,
+              "n_current": 5,
+              "n_ref": 4,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Branche – Gesundheitswesen",
+              "type": "winner",
+              "quote_current": 76.9,
+              "delta_pp": 26.9,
+              "delta_vs_benchmark_pp": 33.3,
+              "benchmark_pp": -6.4,
+              "n_current": 13,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Region – Nordrhein-Westfalen",
+              "type": "loser",
+              "quote_current": 50.0,
+              "delta_pp": -26.9,
+              "delta_vs_benchmark_pp": -24.7,
+              "benchmark_pp": -2.3,
+              "n_current": 10,
+              "n_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "title": "Branche – Öffentliche Verwaltung",
+              "type": "loser",
+              "quote_current": 50.0,
+              "delta_pp": -23.9,
+              "delta_vs_benchmark_pp": -17.5,
+              "benchmark_pp": -6.4,
+              "n_current": 18,
+              "n_ref": 23,
+              "smallSampleWarning": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "consulting_vergabepraxis",
+        "title": "Vergabepraxis – Beratungsprojekte",
+        "subtitle": "67,5% im Oberschwellenbereich (VgV)",
+        "value": 67.5,
+        "delta": 10.0,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "faktisch",
+        "_source_columns": [
+          "Vergabeordnung",
+          "Zuschlagskriterium_Preis_Anteil_PERCENT"
+        ],
+        "_calculation_logic": "Anteil VgV/UVgO für Vergaben mit Beratungsleistung. Median Preisgewichtung separat für Beratungsprojekte.",
+        "_rendering_instructions": {
+          "layout": "Dumbbell-Chart für VgV vs. UVgO, Sekundär: Preisgewichtung",
+          "visualization": "Segmentierte Darstellung nach Vergabeordnung"
+        },
+        "interpretation": [
+          "**67,5%** der Q3-Beratungsprojekte im Oberschwellenbereich (VgV) – deutlicher Anstieg (+10,0 pp vs. Q2).",
+          "Unterschwellenbereich (UVgO) sinkt auf **30,0%** – Verschiebung zu größeren Aufträgen.",
+          "Die Preisgewichtung bleibt stabil bei **40%** (Median) – keine Veränderung der Bewertungspraxis.",
+          "Interpretation: Q3 mit mehr strategischen, größeren Beratungsaufträgen."
+        ],
+        "calculationNote": "VgV/UVgO-Anteile für Q3-Vergaben mit Beratungsleistung. Preisgewichtung = Median.",
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "vergabeordnung": {
+            "current": [
+              {
+                "label": "VgV (Oberschwelle)",
+                "value_pct": 67.5,
+                "n": 27
+              },
+              {
+                "label": "UVgO (Unterschwelle)",
+                "value_pct": 30.0,
+                "n": 12
+              }
+            ],
+            "ref": [
+              {
+                "label": "VgV (Oberschwelle)",
+                "value_pct": 57.5,
+                "n": 23
+              },
+              {
+                "label": "UVgO (Unterschwelle)",
+                "value_pct": 40.0,
+                "n": 16
+              }
+            ]
+          },
+          "preisgewichtung": {
+            "beratung": {
+              "median_current": 40.0,
+              "median_ref": 40.0,
+              "delta_pp": 0.0
+            },
+            "gesamt": {
+              "median_current": 40.0,
+              "median_ref": 40.0,
+              "delta_pp": 0.0
+            },
+            "note": "Preisgewichtung unverändert – Qualität dominiert weiterhin"
+          }
+        }
+      }
+    ]
+  }
+}

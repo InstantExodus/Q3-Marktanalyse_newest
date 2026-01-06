@@ -1,0 +1,1083 @@
+{
+  "_schema_instructions_": {
+    "description": "Business Development Tab für Market Intelligence Dashboard.",
+    "provenance_rule": "'faktisch' = geparste Werte, 'klassifiziert' = LLM-gestützte Extraktion.",
+    "smallSampleWarning_rule": "smallSampleWarning = true wenn min(n_current, n_ref) < 10. Dann '*' anzeigen.",
+    "replication_note": "Jede Karte enthält _llm_instructions_ zur Replikation im nächsten Quartal."
+  },
+  "YTD": {
+    "view": "YTD",
+    "currentPeriodLabel": "Q1-Q3 2025",
+    "previousPeriodLabel": "Q1-Q3 2024",
+    "basisCurrent": 159,
+    "basisPrevious": 117,
+    "executiveSummaryPoints": [
+      {
+        "title": "Fokus: Chatbot",
+        "icon": "chat",
+        "description": "Chatbot-Projekte erreichen **28,9%** (Δ **+9,2 pp**). **Bayern** mit stärkster Dynamik (+38,8 pp)."
+      },
+      {
+        "title": "Primär-KI-Profil",
+        "icon": "robot",
+        "description": "Primär-KI-Projekte fokussieren sich auf **Betrieb & Wartung** (+21,7 pp vs. Nicht-Primär-KI) und **Software-Entwicklung** (+14,3 pp)."
+      },
+      {
+        "title": "Rahmenverträge",
+        "icon": "file",
+        "description": "Rahmenverträge bevorzugen **Beratung** (+14,0 pp vs. Einzelvergaben) und **Training** (+14,4 pp)."
+      },
+      {
+        "title": "Branchen-Dynamik",
+        "icon": "trending-up",
+        "description": "**Gesundheitswesen** und **Verkehr** zeigen überdurchschnittliches Wachstum bei Betrieb & Wartung bzw. Beratung."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "bd_chatbot",
+        "title": "Fokus-Thema: Chatbot",
+        "subtitle": "Gesamtanteil Chatbot-Themen",
+        "value": 28.9,
+        "delta": 9.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Kombinierte_Spalte"
+        ],
+        "_llm_instructions_": {
+          "description": "Semantische Analyse zur Identifikation von Chatbot-Projekten.",
+          "method": "SEMANTISCHE KLASSIFIKATION",
+          "column": "Kombinierte_Spalte",
+          "algorithm": {
+            "primary_indicators": [
+              "chatbot",
+              "chat-bot",
+              "dialogsystem",
+              "virtueller assistent",
+              "konversations-ki",
+              "sprachassistent"
+            ],
+            "primary_score": 10,
+            "secondary_indicators": [
+              "bot",
+              "dialog",
+              "konversation",
+              "assistant",
+              "assistent",
+              "llm",
+              "gpt",
+              "frage-antwort"
+            ],
+            "secondary_score": 3,
+            "context_boosters": [
+              "bürger",
+              "kunde",
+              "nutzer",
+              "anfrage",
+              "kommunikation",
+              "auskunft",
+              "service",
+              "support"
+            ],
+            "context_score": 1,
+            "threshold": 10
+          },
+          "output": "Boolean 'is_chatbot' pro ID. Aggregation pro Region."
+        },
+        "_rendering_instructions": {
+          "layout": "Hauptmetrik oben, dann ALLE Regionen sortiert nach Delta",
+          "per_region": {
+            "line1": "Balken für quote_current",
+            "line2": "Delta-Box mit delta_pp (grün wenn positiv, rot wenn negativ)",
+            "line3": "'{n_chatbot_current}/{n_total_current} in {currentPeriodLabel}'",
+            "line4": "'{n_chatbot_ref}/{n_total_ref} in {previousPeriodLabel}'"
+          },
+          "hover_on_delta": "'{n_chatbot_current} von {n_total_current} aktuell ({quote_current}%) vs. {n_chatbot_ref} von {n_total_ref} Vorperiode'"
+        },
+        "interpretation": [
+          "**28,9%** aller Vergaben (46/159) behandeln Chatbot-Themen.",
+          "Anstieg von **+9,2 pp** vs. Vorjahr (19,7%, 23/117).",
+          "**Bayern** mit stärkster Dynamik: 58,8% Quote (+38,8 pp)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "total": {
+            "quote_current": 28.9,
+            "quote_ref": 19.7,
+            "delta_pp": 9.2,
+            "n_chatbot_current": 46,
+            "n_total_current": 159,
+            "n_chatbot_ref": 23,
+            "n_total_ref": 117
+          },
+          "regions": [
+            {
+              "region": "Mecklenburg-Vorpommern",
+              "quote_current": 100.0,
+              "delta_pp": 100.0,
+              "n_chatbot_current": 1,
+              "n_total_current": 1,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 0,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Rheinland-Pfalz",
+              "quote_current": 66.7,
+              "delta_pp": 66.7,
+              "n_chatbot_current": 4,
+              "n_total_current": 6,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 0,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Bayern",
+              "quote_current": 58.8,
+              "delta_pp": 38.8,
+              "n_chatbot_current": 10,
+              "n_total_current": 17,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 5,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Baden-Württemberg",
+              "quote_current": 22.2,
+              "delta_pp": 22.2,
+              "n_chatbot_current": 2,
+              "n_total_current": 9,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Bund",
+              "quote_current": 25.6,
+              "delta_pp": 11.3,
+              "n_chatbot_current": 11,
+              "n_total_current": 43,
+              "n_chatbot_ref": 5,
+              "n_total_ref": 35,
+              "smallSampleWarning": false
+            },
+            {
+              "region": "Niedersachsen",
+              "quote_current": 44.4,
+              "delta_pp": 11.1,
+              "n_chatbot_current": 4,
+              "n_total_current": 9,
+              "n_chatbot_ref": 3,
+              "n_total_ref": 9,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Sachsen",
+              "quote_current": 25.0,
+              "delta_pp": 8.3,
+              "n_chatbot_current": 1,
+              "n_total_current": 4,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Berlin",
+              "quote_current": 7.7,
+              "delta_pp": 7.7,
+              "n_chatbot_current": 1,
+              "n_total_current": 13,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 8,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Nordrhein-Westfalen",
+              "quote_current": 25.0,
+              "delta_pp": 3.9,
+              "n_chatbot_current": 7,
+              "n_total_current": 28,
+              "n_chatbot_ref": 4,
+              "n_total_ref": 19,
+              "smallSampleWarning": false
+            },
+            {
+              "region": "Hamburg",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 0,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "International",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 6,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 11,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Schweiz",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 1,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Saarland",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 2,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Brandenburg",
+              "quote_current": 20.0,
+              "delta_pp": -13.3,
+              "n_chatbot_current": 1,
+              "n_total_current": 5,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Hessen",
+              "quote_current": 28.6,
+              "delta_pp": -21.4,
+              "n_chatbot_current": 2,
+              "n_total_current": 7,
+              "n_chatbot_ref": 3,
+              "n_total_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Österreich",
+              "quote_current": 33.3,
+              "delta_pp": -66.7,
+              "n_chatbot_current": 1,
+              "n_total_current": 3,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Sachsen-Anhalt",
+              "quote_current": 33.3,
+              "delta_pp": -66.7,
+              "n_chatbot_current": 1,
+              "n_total_current": 3,
+              "n_chatbot_ref": 3,
+              "n_total_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Thüringen",
+              "quote_current": 0.0,
+              "delta_pp": -100.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 0,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_primaer_ki_profil",
+        "title": "Primär-KI – Leistungsprofil",
+        "subtitle": "Anteil Primär-KI an Gesamtvergaben",
+        "value": 37.7,
+        "delta": 6.9,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "KI_Primärprojekt",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Vergleich der Leistungsquoten zwischen Primär-KI und Nicht-Primär-KI Projekten.",
+          "method": "SEGMENTVERGLEICH",
+          "segment_column": "KI_Primärprojekt",
+          "segment_A": {
+            "name": "Primär-KI",
+            "filter": "KI_Primärprojekt = 'Ja'"
+          },
+          "segment_B": {
+            "name": "Nicht-Primär-KI",
+            "filter": "KI_Primärprojekt = 'Nein'"
+          },
+          "calculation": "Delta = Quote_Primär-KI - Quote_Nicht-Primär-KI"
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zu Nicht-Primär-KI-Projekten",
+          "subheader": "Vergleich: {currentPeriodLabel} vs. {previousPeriodLabel}",
+          "per_item": {
+            "title": "Primär-KI – {leistung}",
+            "delta_label": "Δ vs. Nicht-Primär-KI",
+            "quote_line": "Primär-KI: {quote_primary}% | Nicht-Primär-KI: {quote_non_primary}%"
+          },
+          "note": "Positiv = Leistung häufiger in Primär-KI | Negativ = Leistung häufiger in Nicht-Primär-KI"
+        },
+        "interpretation": [
+          "**Betrieb & Wartung** in Primär-KI stark überproportional: +21,7 pp.",
+          "**Beratung** in Primär-KI unterproportional: -14,4 pp – weniger externe Unterstützung nötig."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": "Abweichung zu Nicht-Primär-KI-Projekten",
+          "basis": {
+            "segment_A_name": "Primär-KI",
+            "segment_A_n": 60,
+            "segment_B_name": "Nicht-Primär-KI",
+            "segment_B_n": 99
+          },
+          "items": [
+            {
+              "leistung": "Betrieb & Wartung",
+              "delta_pp": 21.7,
+              "quote_segment_A": 55.0,
+              "quote_segment_B": 33.3,
+              "n_segment_A": 33,
+              "n_segment_B": 33,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Software-Entwicklung",
+              "delta_pp": 14.3,
+              "quote_segment_A": 80.0,
+              "quote_segment_B": 65.7,
+              "n_segment_A": 48,
+              "n_segment_B": 65,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Training & Enablement",
+              "delta_pp": -2.6,
+              "quote_segment_A": 21.7,
+              "quote_segment_B": 24.2,
+              "n_segment_A": 13,
+              "n_segment_B": 24,
+              "confidence": "mittel",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Beratung/Unterstützung",
+              "delta_pp": -14.4,
+              "quote_segment_A": 58.3,
+              "quote_segment_B": 72.7,
+              "n_segment_A": 35,
+              "n_segment_B": 72,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_rahmenvertraege_profil",
+        "title": "Rahmenverträge – Leistungsprofil",
+        "subtitle": "Anteil Rahmenverträge an Gesamtvergaben",
+        "value": 30.2,
+        "delta": 6.3,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Rahmenvertrag",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Vergleich der Leistungsquoten zwischen Rahmenverträgen und Einzelvergaben.",
+          "method": "SEGMENTVERGLEICH",
+          "segment_column": "Rahmenvertrag",
+          "segment_A": {
+            "name": "Rahmenverträge",
+            "filter": "Rahmenvertrag = 'ja'"
+          },
+          "segment_B": {
+            "name": "Einzelvergaben",
+            "filter": "Rahmenvertrag = 'nein'"
+          },
+          "calculation": "Delta = Quote_Rahmenverträge - Quote_Einzelvergaben"
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zu Einzelvergaben",
+          "subheader": "Vergleich: {currentPeriodLabel} vs. {previousPeriodLabel}",
+          "per_item": {
+            "title": "Rahmenverträge – {leistung}",
+            "delta_label": "Δ vs. Einzelvergaben",
+            "quote_line": "Rahmenverträge: {quote_segment_A}% | Einzelvergaben: {quote_segment_B}%"
+          },
+          "note": "Positiv = Leistung häufiger in Rahmenverträgen | Negativ = Leistung häufiger in Einzelvergaben"
+        },
+        "interpretation": [
+          "**Training & Enablement** in Rahmenverträgen stark überproportional: +14,4 pp.",
+          "**Beratung** ebenfalls überproportional: +14,0 pp."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": "Abweichung zu Einzelvergaben",
+          "basis": {
+            "segment_A_name": "Rahmenverträge",
+            "segment_A_n": 48,
+            "segment_B_name": "Einzelvergaben",
+            "segment_B_n": 111
+          },
+          "items": [
+            {
+              "leistung": "Training & Enablement",
+              "delta_pp": 14.4,
+              "quote_segment_A": 33.3,
+              "quote_segment_B": 18.9,
+              "n_segment_A": 16,
+              "n_segment_B": 21,
+              "confidence": "mittel",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Beratung/Unterstützung",
+              "delta_pp": 14.0,
+              "quote_segment_A": 77.1,
+              "quote_segment_B": 63.1,
+              "n_segment_A": 37,
+              "n_segment_B": 70,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Software-Entwicklung",
+              "delta_pp": 2.6,
+              "quote_segment_A": 72.9,
+              "quote_segment_B": 70.3,
+              "n_segment_A": 35,
+              "n_segment_B": 78,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Betrieb & Wartung",
+              "delta_pp": -2.8,
+              "quote_segment_A": 39.6,
+              "quote_segment_B": 42.3,
+              "n_segment_A": 19,
+              "n_segment_B": 47,
+              "confidence": "hoch",
+              "smallSampleWarning": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_branchen_entwicklung",
+        "title": "Branchen – Top-Entwicklungen",
+        "subtitle": "vs. Ø aller Branchen",
+        "provenance": "klassifiziert",
+        "previewData": [
+          {
+            "label": "Top Entwicklung",
+            "value": "Gesundheit (Betrieb)",
+            "subValue": "+49,8 pp vs. Ø"
+          }
+        ],
+        "_source_columns": [
+          "Branche_Auftraggeber_KAT",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Top-Entwicklungen nach Branchen vs. Marktdurchschnitt.",
+          "method": "BENCHMARK-ANALYSE",
+          "calculation": "Benchmark = Ø Delta aller Branchen. delta_vs_benchmark = Branche-Delta - Benchmark."
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zum Branchendurchschnitt (Ø)",
+          "layout": "Winners oben (grün), Losers unten (rot)"
+        },
+        "interpretation": [
+          "**Gesundheitswesen – Betrieb & Wartung** zeigt stärkstes Wachstum (+49,8 pp vs. Ø).",
+          "**Energie – Beratung** stark unterdurchschnittlich (-50,6 pp vs. Ø)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q1-Q3 2025 vs. Q1-Q3 2024",
+          "header": "Abweichung zum Branchendurchschnitt (Ø)",
+          "winners": [
+            {
+              "title": "Gesundheitswesen – Betrieb & Wartung",
+              "branche": "Gesundheitswesen",
+              "leistung": "Betrieb und Wartung von KI-Systemen",
+              "delta_pp": 56.3,
+              "delta_vs_benchmark_pp": 49.8,
+              "n_current": 28,
+              "n_ref": 8,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Verkehr & Mobilität – Beratung",
+              "branche": "Verkehr und Mobilität",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": 75.0,
+              "delta_vs_benchmark_pp": 57.7,
+              "n_current": 8,
+              "n_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "IT – Betrieb & Wartung",
+              "branche": "Informationstechnologie",
+              "leistung": "Betrieb und Wartung von KI-Systemen",
+              "delta_pp": 43.3,
+              "delta_vs_benchmark_pp": 36.8,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            }
+          ],
+          "losers": [
+            {
+              "title": "Verkehr & Mobilität – Betrieb & Wartung",
+              "branche": "Verkehr und Mobilität",
+              "leistung": "Betrieb und Wartung von KI-Systemen",
+              "delta_pp": -62.5,
+              "delta_vs_benchmark_pp": -69.0,
+              "n_current": 8,
+              "n_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Energie – Beratung",
+              "branche": "Energie",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": -33.3,
+              "delta_vs_benchmark_pp": -50.6,
+              "n_current": 9,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "IT – Beratung",
+              "branche": "Informationstechnologie",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": -26.7,
+              "delta_vs_benchmark_pp": -44.0,
+              "n_current": 5,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "QoQ": {
+    "view": "QoQ",
+    "currentPeriodLabel": "Q3 2025",
+    "previousPeriodLabel": "Q2 2025",
+    "basisCurrent": 62,
+    "basisPrevious": 61,
+    "executiveSummaryPoints": [
+      {
+        "title": "Fokus: Chatbot",
+        "icon": "chat",
+        "description": "Chatbot-Quote stabil bei **30,6%**. **NRW** mit Sprung (+42,3 pp)."
+      },
+      {
+        "title": "Primär-KI Q3",
+        "icon": "robot",
+        "description": "**Betrieb & Wartung** in Primär-KI dominanter: +29,0 pp vs. Nicht-Primär-KI."
+      },
+      {
+        "title": "Rahmenverträge Q3",
+        "icon": "file",
+        "description": "**Beratung** in Rahmenverträgen stark: +34,3 pp vs. Einzelvergaben."
+      },
+      {
+        "title": "Branchen Q3",
+        "icon": "trending-up",
+        "description": "**Energie** mit starkem Beratungs-Zuwachs (+81 pp vs. Ø)."
+      }
+    ],
+    "topInsights": [
+      {
+        "id": "bd_chatbot",
+        "title": "Fokus-Thema: Chatbot",
+        "subtitle": "Quartalsanteil: 30,6%",
+        "value": 30.6,
+        "delta": -0.5,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Kombinierte_Spalte"
+        ],
+        "_llm_instructions_": {
+          "description": "Identische Methodik wie YTD, angewandt auf Q3 vs. Q2."
+        },
+        "interpretation": [
+          "**30,6%** der Q3-Vergaben (19/62) behandeln Chatbot-Themen – stabil vs. Q2.",
+          "**NRW** mit stärkstem Sprung: 50,0% (+42,3 pp)."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "total": {
+            "quote_current": 30.6,
+            "quote_ref": 31.1,
+            "delta_pp": -0.5,
+            "n_chatbot_current": 19,
+            "n_total_current": 62,
+            "n_chatbot_ref": 19,
+            "n_total_ref": 61
+          },
+          "regions": [
+            {
+              "region": "Sachsen-Anhalt",
+              "quote_current": 50.0,
+              "delta_pp": 50.0,
+              "n_chatbot_current": 1,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 0,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Nordrhein-Westfalen",
+              "quote_current": 50.0,
+              "delta_pp": 42.3,
+              "n_chatbot_current": 5,
+              "n_total_current": 10,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "region": "Bayern",
+              "quote_current": 75.0,
+              "delta_pp": 19.4,
+              "n_chatbot_current": 3,
+              "n_total_current": 4,
+              "n_chatbot_ref": 5,
+              "n_total_ref": 9,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Bund",
+              "quote_current": 36.8,
+              "delta_pp": 6.1,
+              "n_chatbot_current": 7,
+              "n_total_current": 19,
+              "n_chatbot_ref": 4,
+              "n_total_ref": 13,
+              "smallSampleWarning": false
+            },
+            {
+              "region": "Hamburg",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 1,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Brandenburg",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 3,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Niedersachsen",
+              "quote_current": 50.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 1,
+              "n_total_current": 2,
+              "n_chatbot_ref": 3,
+              "n_total_ref": 6,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Berlin",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 4,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 4,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "International",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Sachsen",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Österreich",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 2,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Schweiz",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 0,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Saarland",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 1,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Thüringen",
+              "quote_current": 0.0,
+              "delta_pp": 0.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 0,
+              "n_chatbot_ref": 0,
+              "n_total_ref": 0,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Rheinland-Pfalz",
+              "quote_current": 50.0,
+              "delta_pp": -16.7,
+              "n_chatbot_current": 1,
+              "n_total_current": 2,
+              "n_chatbot_ref": 2,
+              "n_total_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Baden-Württemberg",
+              "quote_current": 0.0,
+              "delta_pp": -50.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 5,
+              "n_chatbot_ref": 2,
+              "n_total_ref": 4,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Hessen",
+              "quote_current": 33.3,
+              "delta_pp": -66.7,
+              "n_chatbot_current": 1,
+              "n_total_current": 3,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            },
+            {
+              "region": "Mecklenburg-Vorpommern",
+              "quote_current": 0.0,
+              "delta_pp": -100.0,
+              "n_chatbot_current": 0,
+              "n_total_current": 0,
+              "n_chatbot_ref": 1,
+              "n_total_ref": 1,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_primaer_ki_profil",
+        "title": "Primär-KI – Leistungsprofil",
+        "subtitle": "Anteil Primär-KI an Gesamtvergaben",
+        "value": 50.0,
+        "delta": 17.2,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "KI_Primärprojekt",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Identische Methodik wie YTD, angewandt auf Q3 vs. Q2."
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zu Nicht-Primär-KI-Projekten",
+          "subheader": "Vergleich: Q3 2025 vs. Q2 2025"
+        },
+        "interpretation": [
+          "**50% Primär-KI-Quote** in Q3 – jedes zweite Projekt ist dediziertes KI-Projekt.",
+          "**Betrieb & Wartung** stark überproportional: +29,0 pp vs. Nicht-Primär-KI."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "header": "Abweichung zu Nicht-Primär-KI-Projekten",
+          "basis": {
+            "segment_A_name": "Primär-KI",
+            "segment_A_n": 31,
+            "segment_B_name": "Nicht-Primär-KI",
+            "segment_B_n": 31
+          },
+          "items": [
+            {
+              "leistung": "Betrieb & Wartung",
+              "delta_pp": 29.0,
+              "quote_segment_A": 61.3,
+              "quote_segment_B": 32.3,
+              "n_segment_A": 19,
+              "n_segment_B": 10,
+              "confidence": "mittel",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Software-Entwicklung",
+              "delta_pp": 12.9,
+              "quote_segment_A": 80.6,
+              "quote_segment_B": 67.7,
+              "n_segment_A": 25,
+              "n_segment_B": 21,
+              "confidence": "mittel",
+              "smallSampleWarning": false
+            },
+            {
+              "leistung": "Training & Enablement",
+              "delta_pp": -12.9,
+              "quote_segment_A": 12.9,
+              "quote_segment_B": 25.8,
+              "n_segment_A": 4,
+              "n_segment_B": 8,
+              "confidence": "niedrig",
+              "smallSampleWarning": true
+            },
+            {
+              "leistung": "Beratung/Unterstützung",
+              "delta_pp": -38.7,
+              "quote_segment_A": 41.9,
+              "quote_segment_B": 80.6,
+              "n_segment_A": 13,
+              "n_segment_B": 25,
+              "confidence": "mittel",
+              "smallSampleWarning": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_rahmenvertraege_profil",
+        "title": "Rahmenverträge – Leistungsprofil",
+        "subtitle": "Anteil Rahmenverträge an Gesamtvergaben",
+        "value": 29.0,
+        "delta": -2.1,
+        "valueType": "share",
+        "deltaType": "pp",
+        "provenance": "klassifiziert",
+        "_source_columns": [
+          "Rahmenvertrag",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Identische Methodik wie YTD, angewandt auf Q3 vs. Q2."
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zu Einzelvergaben",
+          "subheader": "Vergleich: Q3 2025 vs. Q2 2025"
+        },
+        "interpretation": [
+          "**29% Rahmenvertragsanteil** in Q3.",
+          "**Beratung** stark überproportional: +34,3 pp vs. Einzelvergaben."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "header": "Abweichung zu Einzelvergaben",
+          "basis": {
+            "segment_A_name": "Rahmenverträge",
+            "segment_A_n": 18,
+            "segment_B_name": "Einzelvergaben",
+            "segment_B_n": 44
+          },
+          "items": [
+            {
+              "leistung": "Beratung/Unterstützung",
+              "delta_pp": 34.3,
+              "quote_segment_A": 88.9,
+              "quote_segment_B": 54.5,
+              "n_segment_A": 16,
+              "n_segment_B": 24,
+              "confidence": "mittel",
+              "smallSampleWarning": true
+            },
+            {
+              "leistung": "Training & Enablement",
+              "delta_pp": 15.2,
+              "quote_segment_A": 27.8,
+              "quote_segment_B": 12.5,
+              "n_segment_A": 5,
+              "n_segment_B": 6,
+              "confidence": "niedrig",
+              "smallSampleWarning": true
+            },
+            {
+              "leistung": "Software-Entwicklung",
+              "delta_pp": 12.9,
+              "quote_segment_A": 83.3,
+              "quote_segment_B": 70.5,
+              "n_segment_A": 15,
+              "n_segment_B": 31,
+              "confidence": "mittel",
+              "smallSampleWarning": true
+            },
+            {
+              "leistung": "Betrieb & Wartung",
+              "delta_pp": -3.3,
+              "quote_segment_A": 44.4,
+              "quote_segment_B": 47.7,
+              "n_segment_A": 8,
+              "n_segment_B": 21,
+              "confidence": "niedrig",
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "bd_branchen_entwicklung",
+        "title": "Branchen – Top-Entwicklungen",
+        "subtitle": "vs. Ø aller Branchen (Q3)",
+        "provenance": "klassifiziert",
+        "previewData": [
+          {
+            "label": "Top Entwicklung",
+            "value": "Energie (Beratung)",
+            "subValue": "+81,0 pp vs. Ø"
+          }
+        ],
+        "_source_columns": [
+          "Branche_Auftraggeber_KAT",
+          "Liefergegenstand_KAT_*"
+        ],
+        "_llm_instructions_": {
+          "description": "Identische Methodik wie YTD, angewandt auf Q3 vs. Q2."
+        },
+        "_rendering_instructions": {
+          "header": "Abweichung zum Branchendurchschnitt (Ø)",
+          "note": "Quartalsbasis – kleine Stichproben, als Tendenzen interpretieren"
+        },
+        "interpretation": [
+          "**Energie – Beratung** mit stärkstem Zuwachs: +81,0 pp vs. Ø.",
+          "**IT-Sicherheit** mit deutlichen Rückgängen über alle Leistungen."
+        ],
+        "detailData": {
+          "comparisonPeriod": "Q3 2025 vs. Q2 2025",
+          "header": "Abweichung zum Branchendurchschnitt (Ø)",
+          "note": "Quartalsbasis – alle smallSampleWarning = true",
+          "winners": [
+            {
+              "title": "Energie – Beratung",
+              "branche": "Energie",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": 66.7,
+              "delta_vs_benchmark_pp": 81.0,
+              "n_current": 5,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Tourismus – Betrieb & Wartung",
+              "branche": "Tourismus",
+              "leistung": "Betrieb und Wartung",
+              "delta_pp": 66.7,
+              "delta_vs_benchmark_pp": 63.8,
+              "n_current": 1,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Gesundheitswesen – Beratung",
+              "branche": "Gesundheitswesen",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": 26.9,
+              "delta_vs_benchmark_pp": 41.3,
+              "n_current": 13,
+              "n_ref": 6,
+              "smallSampleWarning": true
+            }
+          ],
+          "losers": [
+            {
+              "title": "IT-Sicherheit – Software-Entw.",
+              "branche": "IT-Sicherheit",
+              "leistung": "Software-Entwicklung",
+              "delta_pp": -66.7,
+              "delta_vs_benchmark_pp": -80.1,
+              "n_current": 0,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "IT-Sicherheit – Beratung",
+              "branche": "IT-Sicherheit",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": -66.7,
+              "delta_vs_benchmark_pp": -52.3,
+              "n_current": 0,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            },
+            {
+              "title": "Tourismus – Beratung",
+              "branche": "Tourismus",
+              "leistung": "Beratung und Unterstützung",
+              "delta_pp": -66.7,
+              "delta_vs_benchmark_pp": -52.3,
+              "n_current": 1,
+              "n_ref": 3,
+              "smallSampleWarning": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
